@@ -25,28 +25,29 @@
       "icon": "container"
     },
     {
-      "id": 2,
+      "id": 19,
       "order": 1,
-      "slug": "plugfit",
-      "title": "PlugFit",
-      "description": "Multi-tenant SaaS platform acting as a quality layer for MCP servers, ingesting API specs and serving cleaned, improved endpoints as live MCP endpoints. (Active Development)",
-      "tags": ["Backend", "AI", "SaaS"],
-      "github": "https://github.com/swayam5342/plugfit_backend",
+      "slug": "plugit",
+      "title": "PlugIt",
+      "description": "Single Go binary that turns any REST API (OpenAPI 3.0/3.1, Swagger 2.0 or Postman v2) into a curated, safe MCP server for Claude, Codex, Cursor, VS Code and other stdio clients. Local only: no accounts, no hosted backend, no LLM calls, no telemetry.",
+      "tags": ["AI", "CLI", "Developer Tools", "Open Source"],
+      "github": "https://github.com/swayam5342/plugit",
+      "demo": "https://plugit.swayam.li",
       "featured": true,
       "resume_points": [
-        "Built a multi-tenant SaaS platform that acts as a quality layer for MCP servers, ingesting API specs and serving cleaned, improved endpoints.",
-        "Architected a custom executor registry and MCP transport layer to serve cleaned specs as live, tenant-isolated MCP endpoints.",
-        "Designed an LLM-based cleaning pipeline (Gemini 2.0 Flash) with dynamic resource-vocabulary extraction and async job processing via Celery and Redis.",
-        "Implemented a secure auth system with JWT access tokens, httpOnly refresh-token rotation, Google OAuth2, and magic-link verification."
+        "Built a Go CLI that parses OpenAPI, Swagger and Postman specs into a canonical model and serves selected operations as MCP tools over stdio or token-authenticated loopback HTTP.",
+        "Designed a Bubble Tea terminal UI to pick, rename and describe tools with a live token budget, plus response-field trimming, so large APIs don't flood the model's context.",
+        "Implemented a read-only-by-default policy engine (read-only, confirm-writes, full, with per-tool confirm/deny), an SSRF guard that checks the resolved IP at dial time, and credentials bound to the pinned base URL.",
+        "Added a lint pass that flags hidden instructions in spec descriptions, a SQLite call log behind a live inspector and per-tool p50/p95 stats, and one-command install into eight MCP clients."
       ],
       "details": {
-        "architecture": "Multi-tenant FastAPI platform with async SQLAlchemy, Celery/Redis job queue, and a custom MCP transport layer serving live tenant-isolated endpoints.",
-        "challenges": "Designing a fully generic cleaning pipeline with dynamic resource vocabulary instead of hardcoded domain terms, and building a reliable async job system for LLM-based processing.",
-        "security": "Implemented JWT access tokens, httpOnly refresh-token cookies with rotation and family-scoped revocation, Google OAuth2 with CSRF state, and magic-link email verification.",
-        "improvements": "Next planned component is F-04, an agent-based eval harness for scoring usability before and after cleaning."
+        "architecture": "Cobra commands over pure internal packages: spec loading, an isolated parser, a canonical model, naming, schema and curation, then an MCP server that validates arguments, applies policy, and proxies calls through a hardened HTTP client. Per-API plugit.yaml configs and a WAL-mode SQLite call log (pure Go, no CGO) live in the OS config directory.",
+        "challenges": "Keeping huge, inconsistent specs usable: curation with a token budget, toolsets, and spec sync that shows what changed and keeps overrides. libopenapi can panic on its own goroutines, so untrusted specs are parsed in a child process with limits on size, $ref depth, YAML aliases and time.",
+        "security": "Treats the spec, model arguments and API responses as untrusted. The host never comes from the model, redirects stay same-origin, private and cloud-metadata IPs are blocked, secrets come only from the OS keyring or env vars and are redacted in raw, percent-encoded and base64 forms, and arguments are schema-validated with CR/LF, .. segments and auth headers rejected. Releases ship with checksums, cosign signatures, SBOMs and build provenance.",
+        "improvements": "Stabilizing the CLI and plugit.yaml format toward 1.0, with config changes handled by versioned automatic migrations."
       },
-      "date": "2026 (Active Development)",
-      "lang": ["Python", "FastAPI", "SQLAlchemy", "Celery", "Redis"],
+      "date": "November 2026",
+      "lang": ["Go", "MCP", "OpenAPI", "Bubble Tea"],
       "icon": "plug"
     },
     {
@@ -95,49 +96,26 @@
       },
       "date": "May 2026",
       "lang": ["Go", "NsJail", "Docker", "Fiber"],
-      "icon": "box"
-    },
-    {
-      "id": 6,
-      "order": 8,
-      "slug": "Autoscaffold",
-      "title": "Autoscaffold",
-      "description": "AI system that converts natural language prompts into fully functional web applications and deploys them automatically.",
-      "tags": ["Backend", "AI", "Automation"],
-      "github": "https://github.com/swayam5342/Autoscaffold",
-      "featured": true,
-      "resume_points": [
-        "Built an AI-driven system that converts natural-language prompts into fully functional web applications.",
-        "Automated GitHub repository creation, commits, and deployment to GitHub Pages.",
-        "Implemented retry and resilience workflows for AI and GitHub API failures."
-      ],
-      "details": {
-        "architecture": "FastAPI backend integrated with Google GenAI and GitHub APIs for automated repo creation and deployment pipelines.",
-        "challenges": "Handling unreliable LLM outputs and GitHub API failures with retry and validation workflows.",
-        "security": "Used API key isolation, secure environment variables, and controlled automation pipelines.",
-        "improvements": "Future improvements include multi-template generation and CI/CD pipeline customization."
-      },
-      "lang": ["Python", "FastAPI", "Google GenAI"],
-      "icon": "bot",
-      "demo": "https://autoscaffold.onrender.com"
+      "icon": "box",
+      "demo": "https://sandboxd.swayam.li/"
     },
     {
       "id": 7,
       "order": 6,
       "slug": "api2mcp",
       "title": "api2mcp",
-      "description": "Standalone TypeScript npm package that converts API specifications into working MCP servers, exposing any documented API as MCP tools. Forms a core component of the PlugFit platform, published independently for reuse.",
+      "description": "Standalone TypeScript npm package that converts API specifications into working MCP servers, exposing any documented API as MCP tools. The TypeScript predecessor of PlugIt, which rebuilt the idea in Go.",
       "tags": ["Backend", "AI", "Developer Tools", "Open Source"],
       "github": "https://github.com/swayam5342/api2mcp",
       "demo": "https://www.npmjs.com/package/@swayam5342/api2mcp",
       "featured": true,
       "resume_points": [
         "Built and published a standalone TypeScript npm package (@swayam5342/api2mcp) that transforms API specs into runnable MCP servers.",
-        "Developed it as a core component of the PlugFit platform, published independently for reuse.",
+        "Built it as the prototype later rebuilt in Go as PlugIt.",
         "Designed a spec-parsing and tool-generation pipeline mapping API endpoints to MCP tool definitions."
       ],
       "details": {
-        "architecture": "TypeScript library that parses API specs and generates MCP server definitions with per-endpoint tool mappings; a core piece of PlugFit, also published standalone to npm.",
+        "architecture": "TypeScript library that parses API specs and generates MCP server definitions with per-endpoint tool mappings, published to npm.",
         "challenges": "Handling inconsistent and incomplete API specs while producing valid, usable MCP tool schemas.",
         "security": "Input validation and safe handling of untrusted spec definitions.",
         "improvements": "Future work includes broader spec-format support and auto-generated auth handling."
@@ -248,7 +226,7 @@
       "description": "Browser falling-sand sandbox built on a chunked cellular automaton, with sand, water, fire, acid, gas, oil, wood, stone, and spawners. Zero dependencies, no build step.",
       "tags": ["Recreational"],
       "github": "https://github.com/swayam5342/grain",
-      "demo": "https://swayamcyber.in/grain/",
+      "demo": "https://blog.swayam.li/projects/grain/",
       "featured": false,
       "resume_points": [
         "Built a falling-sand cellular automaton in plain JavaScript ES modules with no dependencies or build step.",
@@ -372,11 +350,7 @@
       "slug": "tributary",
       "title": "Tributary",
       "description": "Open-source, self-hosted file manager that joins several Google Drive accounts into one pool of storage, with upload routing, resumable uploads, moves between accounts, and scoped API keys.",
-      "tags": [
-        "Backend",
-        "Cloud",
-        "Open Source"
-      ],
+      "tags": ["Backend", "Cloud", "Open Source"],
       "github": "https://github.com/swayam5342/tributary",
       "demo": "https://tributary.swayam.li",
       "featured": true,
@@ -392,15 +366,34 @@
         "security": "OAuth tokens are sealed with AES-256-GCM under rotatable key IDs, and Drive access stays on the narrow drive.file scope. Sessions are hashed tokens in HttpOnly, Secure cookies with Origin checks, API keys are hashed and closed by default, and a leaked key can trash files but never delete them permanently.",
         "improvements": "Future work includes arm64 Docker images and completing Google's consent screen verification, so linked accounts aren't limited to test users."
       },
-      "lang": [
-        "Go",
-        "TypeScript",
-        "React",
-        "PostgreSQL",
-        "Node.js",
-        "Docker"
-      ],
+      "lang": ["Go", "TypeScript", "React", "PostgreSQL", "Node.js", "Docker"],
       "icon": "cloud"
+    },
+    {
+      "id": 18,
+      "order": 17,
+      "slug": "syscallguard",
+      "title": "SyscallGuard",
+      "description": "Cost-based system-call budgets for Linux jobs with priority-aware borrowing, built on seccomp user notification: runs on an unmodified kernel with no kernel module and no root needed for enforcement.",
+      "tags": ["Systems", "Linux", "Cybersecurity"],
+      "github": "https://github.com/swayam5342/SGD",
+      "demo": "https://sdg.swayam.li",
+      "featured": true,
+      "resume_points": [
+        "Built a C supervisor that receives costed system calls (I/O, fsync, metadata, mmap, process creation, exec, socket setup) through seccomp user notification and allows, holds or rejects each against per-job and global token buckets.",
+        "Generated a per-job classic BPF filter that keeps cheap calls on the in-kernel fast path, closes the x32 ABI bypass, and returns EPERM for io_uring_setup so one call cannot submit many operations past per-call accounting.",
+        "Designed priority-weighted shares with aging, a priority wait queue keyed so aging never needs a heap rebuild, and a borrowing ledger that moves tokens between jobs and repays loans from later refills.",
+        "Calibrated real syscall costs with eBPF (bpftrace latency histograms on raw_syscalls) and added sgctl run-time control, a Prometheus endpoint, a JSON-lines event log and an analyzer reporting wait percentiles and Jain's fairness index."
+      ],
+      "details": {
+        "architecture": "sg-launch installs a seccomp filter with a new listener, sets no_new_privs, and hands the listener fd to the sgd supervisor over a Unix socket; sgd runs an epoll loop over every job's listener, so the fd a notification arrives on identifies the job. A shared libsg holds the cost table, filter generator, token bucket, wait queue and loan ledger.",
+        "challenges": "Holding calls without starving anyone: per-job FIFO order, a strict-priority hold on the global bucket so small low-priority calls can't drain it first, paced rejections so a fork-after-EAGAIN loop can't keep sgd busy, and a brief fork policy so throttled builds slow down while fork storms still fail.",
+        "security": "Enforcement needs no root; no_new_privs stops a job escaping its limits through setuid or file-capability programs. The filter kills mismatched architectures, costs read only register arguments (never process memory, so no TOCTOU race), the control socket is mode 0600, and sgctl kill stops a whole process group.",
+        "improvements": "Synchronous wake-up is not passed through epoll, so under very heavy notification load sgd can drift across CPUs; filters also outlive sgd, so costed calls fail with ENOSYS if the supervisor exits."
+      },
+      "date": "November 2026",
+      "lang": ["C", "Linux", "seccomp", "eBPF", "Python"],
+      "icon": "shield"
     }
   ],
   "main_heading": "PROJECTS",
