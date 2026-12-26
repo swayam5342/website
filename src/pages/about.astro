@@ -27,6 +27,7 @@ const tally = [
     <div class="who">
       <p class="big">I’m Swayam. I study computer science with a focus on cyber security at VIT Vellore, and data science at IIT Madras alongside it.</p>
       <p>I like building the part of a system that has to deal with things it can’t trust: code from strangers, API specs from the internet, a login that shouldn’t reach root. Most of that work is in Go and Python, with C when it needs to sit close to the kernel. When something breaks in an interesting way, I write it up.</p>
+      <p>I also fix other people’s open source projects, and eight of my pull requests have been merged. Seven are in <a href="https://github.com/zenhosta/9drive/pulls?q=is%3Apr+author%3Aswayam5342+is%3Amerged">9Drive</a>, where anyone with a link to an uploaded file could edit it. One is in <a href="https://github.com/pb33f/libopenapi/pull/707">libopenapi</a>, a Go library that crashed on references it had been told to skip.</p>
     </div>
     <dl class="facts">
       <div><dt>Studying</dt><dd>B.Tech in Computer Science (Cyber Security), VIT Vellore</dd></div>
@@ -73,6 +74,7 @@ const tally = [
   figure button:hover .colour, figure button:focus .colour { opacity: 1; }
   figcaption { margin-top: 18px; }
   .who { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px 64px; margin-top: 76px; font-size: 18px; line-height: 1.6; }
+  .who p + p { grid-column: -2; }
   .who .big { font-size: 26px; line-height: 1.35; letter-spacing: -0.025em; }
   .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); margin: 56px 0 0; border-top: 1px solid var(--ink); }
   .facts div { padding: 16px 24px 24px 0; }
