@@ -1,0 +1,25 @@
+<privilege-game class="game" aria-label="Least Privilege. Cut links so that the intern can't reach root.">
+  <div class="screen"><svg role="group" aria-label="Network"></svg><div class="cover"><p class="note">Cut every route from the intern to root.</p><button class="btn main" type="button" data-start>Start</button></div></div>
+  <div class="panel">
+    <div><span>Networks secured</span><b data-points>0</b></div><div><span>Cuts used</span><b data-cuts>0 of 0</b></div><div><span>Mistakes</span><b data-lives>0 of 3</b></div><div><span>Best</span><b data-best>0</b></div>
+    <p class="say" role="status">Access only flows from left to right.</p>
+    <button class="btn" type="button" data-check>Check</button>
+    <p class="soft">Click a line to cut it, and again to mend it. You get exactly the fewest cuts that work. Three wrong answers end the game.</p>
+  </div>
+</privilege-game>
+<script>import '../games/least-privilege';</script>
+<style is:global>
+  privilege-game .screen { background: var(--wash); }
+  privilege-game svg { display: block; width: 100%; height: 100%; min-height: 420px; }
+  privilege-game .link { cursor: pointer; outline: none; }
+  privilege-game .link .wire { stroke: var(--ink); stroke-width: 2.5; fill: none; }
+  privilege-game .link .grab { stroke: transparent; stroke-width: 22; fill: none; }
+  privilege-game .link:hover .wire, privilege-game .link:focus-visible .wire { stroke: var(--i2); stroke-width: 6; }
+  privilege-game .cut .wire { stroke-dasharray: 3 9; opacity: 0.55; }
+  privilege-game .open .wire { stroke: var(--i2); stroke-width: 7; }
+  privilege-game .node rect { fill: var(--bg); stroke: var(--ink); stroke-width: 1.5; }
+  privilege-game .node text { font: 600 16px var(--plain); fill: var(--ink); text-anchor: middle; dominant-baseline: central; }
+  privilege-game .first rect { fill: var(--i1); } privilege-game .last rect { fill: var(--i3); }
+  privilege-game .first text { fill: #17061f; } privilege-game .last text { fill: #e6f7f8; }
+  privilege-game .node { pointer-events: none; }
+</style>

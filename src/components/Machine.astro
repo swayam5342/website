@@ -1,0 +1,89 @@
+---
+import { EXAMPLES } from '../demos/cpu/examples.ts';
+---
+<cpu-demo class="bench wide">
+  <div class="bar">
+    <button id="pg-run" class="btn main" type="button" disabled>Run</button>
+    <button id="pg-step" class="btn" type="button" disabled>Step</button>
+    <button id="pg-reset" class="btn" type="button" disabled>Reset</button>
+    <label>Program<select id="pg-example">{EXAMPLES.map((e) => <option value={e.id}>{e.name}</option>)}</select></label>
+    <label>Speed<select id="pg-speed"><option value="10">10 Hz, to watch</option><option value="1000">1 kHz</option><option value="1000000" selected>1 MHz</option><option value="0">As fast as it can</option></select></label>
+    <button id="pg-share" class="btn" type="button">Copy link</button>
+  </div>
+  <p id="pg-status" role="status">Loading the emulator…</p>
+  <div class="desk">
+    <div class="left">
+      <div class="editor"><div id="pg-gutter" aria-hidden="true"></div><textarea id="pg-src" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" aria-label="6502 assembly program"></textarea></div>
+      <ul id="pg-problems" aria-label="Problems in the program"></ul>
+    </div>
+    <div class="right">
+      <h3>Screen</h3>
+      <canvas id="pg-screen" width="256" height="256" role="img" aria-label="The program's screen, 256 by 256 pixels"></canvas>
+      <h3>Console</h3>
+      <pre id="pg-console"></pre>
+      <input id="pg-kbd" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type here to send keys" aria-label="Keyboard for the running program" />
+      <dl>
+        <div><dt>A</dt><dd id="r-a">00</dd></div><div><dt>X</dt><dd id="r-x">00</dd></div><div><dt>Y</dt><dd id="r-y">00</dd></div>
+        <div><dt>Stack</dt><dd id="r-sp">FD</dd></div><div><dt>Next</dt><dd id="r-pc">0000</dd></div><div><dt>Cycles</dt><dd id="r-cyc">0</dd></div>
+      </dl>
+      <div id="pg-flags" aria-label="Status flags">{[['N', 'Negative'], ['V', 'Overflow'], ['B', 'Break'], ['D', 'Decimal'], ['I', 'Interrupts off'], ['Z', 'Zero'], ['C', 'Carry']].map(([f, name]) => <span data-f={f} title={name}>{f}</span>)}</div>
+    </div>
+  </div>
+  <div class="memory">
+    <div class="bar">
+      <h3>Memory</h3>
+      <button id="pg-prev" class="btn" type="button" aria-label="Previous page">←</button>
+      <label>Page <input id="pg-page" type="text" maxlength="2" value="00" /></label>
+      <button id="pg-next" class="btn" type="button" aria-label="Next page">→</button>
+      <span class="chips"><button type="button" data-page="00">Zero page</button><button type="button" data-page="01">Stack</button><button type="button" data-page="code">Program</button><button type="button" data-page="40">Screen</button><button type="button" data-page="FF">Devices</button></span>
+    </div>
+    <pre id="pg-mem"></pre>
+  </div>
+  <details><summary>Assembled listing and symbols</summary><pre id="pg-listing"></pre></details>
+</cpu-demo>
+<script>
+  import { whenNear } from '../elements/later';
+  customElements.define('cpu-demo', class extends HTMLElement {
+    connectedCallback() { whenNear(this, async () => (await import('../demos/cpu/ui.ts')).boot()); }
+  });
+</script>
+<style is:global>
+  cpu-demo .bar { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; }
+  cpu-demo .bar > label { flex: 0 1 190px; }
+  cpu-demo pre { margin: 0; font: 14px/1.6 var(--code); overflow: auto; }
+  #pg-status { min-height: 1.5em; }
+  #pg-status[data-kind='err'] { font-weight: 600; text-decoration: underline; text-decoration-color: var(--i2); text-decoration-thickness: 3px; }
+  cpu-demo .desk { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); border: 1px solid var(--ink); }
+  cpu-demo .left { display: flex; flex-direction: column; border-right: 1px solid var(--ink); }
+  cpu-demo .editor { display: flex; flex: 1 0 460px; }
+  #pg-gutter { flex: none; width: 52px; padding: 12px 0; overflow: hidden; background: var(--wash); color: var(--soft); font: 16px/24px var(--code); text-align: right; }
+  #pg-gutter div { padding-right: 12px; }
+  #pg-gutter .pc { background: var(--i1); color: var(--on-i1); font-weight: 600; }
+  #pg-gutter .err { background: var(--i2); color: #17061f; font-weight: 600; }
+  #pg-screen { width: 100%; max-width: 512px; aspect-ratio: 1; align-self: center; border: 1px solid var(--ink); background: var(--bg); }
+  #pg-src { flex: 1; margin: 0; padding: 12px 14px; border: 0; background: none; font: 16px/24px var(--code); color: var(--ink); resize: none; white-space: pre; overflow: auto; outline-offset: -3px; }
+  #pg-problems { margin: 0; padding: 0; list-style: none; }
+  #pg-problems button { width: 100%; min-height: 44px; padding: 8px 14px; border: 0; border-top: 1px solid var(--line); background: none; text-align: left; cursor: pointer; }
+  cpu-demo .right { display: flex; flex-direction: column; gap: 12px; padding: 16px; }
+  cpu-demo h3 { font-size: 23px !important; }
+  #pg-console { flex: 1; min-height: 130px; max-height: 210px; padding: 12px 14px; background: var(--i3); color: #e6f7f8; font-size: 16px; white-space: pre-wrap; }
+  cpu-demo input[type='text'] { margin: 0; }
+  cpu-demo dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; margin: 0; background: var(--line); border: 1px solid var(--line); }
+  cpu-demo dl div { padding: 6px 10px; background: var(--bg); }
+  cpu-demo dt { font-size: 15px; color: var(--soft); }
+  cpu-demo dd { margin: 0; font: 600 17px var(--code); }
+  #pg-flags { display: flex; gap: 6px; }
+  #pg-flags span { display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid var(--line); color: var(--soft); font: 15px var(--code); }
+  #pg-flags .on { background: var(--i1); border-color: var(--i1); color: var(--on-i1); font-weight: 600; }
+  cpu-demo .memory .bar { align-items: center; margin-bottom: 10px; }
+  cpu-demo .memory label { display: flex; align-items: center; gap: 8px; flex: none; }
+  #pg-page { width: 62px !important; font-family: var(--code) !important; }
+  #pg-mem .ad, #pg-mem .as { color: var(--soft); }
+  #pg-mem .chg { background: var(--i1); color: var(--on-i1); }
+  cpu-demo summary { min-height: 44px; padding: 10px 0; cursor: pointer; }
+  @media (max-width: 860px) {
+    cpu-demo .desk { display: block; }
+    cpu-demo .left { border-right: 0; border-bottom: 1px solid var(--ink); }
+    cpu-demo .editor { flex-basis: auto; height: 340px; }
+  }
+</style>

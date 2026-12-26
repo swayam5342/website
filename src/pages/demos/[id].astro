@@ -1,0 +1,31 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import Aside from '../../components/Aside.astro';
+import CoverPress from '../../components/CoverPress.astro';
+import Dots from '../../components/Dots.astro';
+import Grain from '../../components/Grain.astro';
+import Keys from '../../components/Keys.astro';
+import Live from '../../components/Live.astro';
+import Maths from '../../components/Maths.astro';
+import Machine from '../../components/Machine.astro';
+import Reading from '../../components/Reading.astro';
+import Regex from '../../components/Regex.astro';
+import Turns from '../../components/Turns.astro';
+import Walk from '../../components/Walk.astro';
+import Page from '../../layouts/Page.astro';
+import { allDemos } from '../../pieces';
+export async function getStaticPaths() {
+  return (await allDemos()).map((demo) => ({ params: { id: demo.id }, props: { demo } }));
+}
+interface Props { demo: CollectionEntry<'demos'> }
+const { demo } = Astro.props;
+const { title, opening, madeWith, code } = demo.data;
+const { Content } = await render(demo);
+const parts = { Aside, CoverPress, Dots, Grain, Keys, Live, Machine, Maths, Regex, Turns, Walk };
+---
+<Page title={title} description={opening} picture={`/covers/${demo.id}-link.png`}>
+  <Reading title={title} opening={opening} headings={[]} back={{ href: '/demos/', name: 'Demos' }} facts={[madeWith.join(', ')]}>
+    {code && <a slot="facts" href={code}>Code on GitHub</a>}
+    <Content components={parts} />
+  </Reading>
+</Page>

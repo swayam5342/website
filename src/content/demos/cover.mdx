@@ -1,0 +1,29 @@
+---
+title: Press a cover
+opening: Type a title and get the cover this site would make for it. No cover here was drawn by hand.
+order: 8
+kind: Pictures
+pattern: folds
+madeWith: [TypeScript, Canvas]
+---
+
+<CoverPress />
+
+## From a title to numbers
+
+The title is boiled down to a single number, which starts a repeatable sequence of random ones. Those set where the ripples start, how tight the spiral is, or how long each block runs. The same title always gives the same cover.
+
+<Aside>Change one letter of a title and the cover changes completely.</Aside>
+
+## Pictures as functions
+
+Each pattern is a function. Give it the position of a dot and it answers with a tone, from 0 for bare paper to 3 for the deepest ink:
+
+```ts
+type Tone = (
+  x: number, y: number,  // which dot
+  w: number, h: number,  // size of the picture
+) => number;
+```
+
+The covers, the rock on the home page and the turning stone on the demos page all share that shape. [Three inks are enough](/demos/dots/) explains how tones become dots.

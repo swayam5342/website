@@ -1,0 +1,34 @@
+---
+title: One key, two pictures
+opening: A random key can hide a picture perfectly. Use the same key a second time and both pictures start to show.
+order: 7
+kind: Systems
+pattern: spiral
+madeWith: [TypeScript, Canvas]
+---
+
+## An operation that undoes itself
+
+Exclusive or compares two bits and answers 1 when they differ. Written <Maths tex="\oplus" />, it has an unusual property: doing it twice with the same key gets you back where you started.
+
+<Maths block tex="(a \oplus k) \oplus k = a" />
+
+If the key is truly random, as long as the message, and never seen by anyone else, the hidden version tells an attacker nothing at all. Every possible picture is equally likely to be behind it.
+
+<Aside>This scheme is called a one-time pad. Claude Shannon published the proof that it is perfectly secret in 1949.</Aside>
+
+## Then someone reuses the key
+
+Combine the two hidden pictures and look at what happens to the key:
+
+<Maths block tex="(a \oplus k) \oplus (b \oplus k) = a \oplus b" />
+
+It's gone. What's left is one picture laid over the other.
+
+<Keys heading="Reuse the key" />
+
+## Why it matters
+
+Nobody sends 16 by 16 drawings in secret, but many real ciphers work this way underneath. They stretch a short key into a long stream of bits and combine it with the message. If two messages ever get the same stream, they leak in just the way you see above, however strong the cipher is.
+
+So the rule is in the name. It's a one-time pad.

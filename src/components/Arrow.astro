@@ -1,0 +1,6 @@
+---
+interface Props { way?: 'up' | 'right' | 'down' }
+const { way = 'up' } = Astro.props;
+const d = { up: 'M4 16 16 4M6 4h10v10', right: 'M2 10h16M12 4l6 6-6 6', down: 'M10 2v16M4 12l6 6 6-6' }[way];
+---
+<svg class:list={['arrow', way]} viewBox="0 0 20 20" aria-hidden="true"><path d={d} /></svg>

@@ -1,0 +1,15 @@
+---
+import type { Entry } from '../resume';
+interface Props { entry: Entry }
+const { entry: e } = Astro.props;
+const bare = (u: string) => u.replace(/^https?:\/\/(www\.)?/, '').replace(/\?.*$/, '').replace(/\/$/, '');
+const outside = e.link?.startsWith('http');
+---
+<article data-cv={e.cv}>
+  <div class="row">
+    <div class="title"><h3>{e.name}</h3><p class="mono act">{e.about}</p></div>
+    {e.link && <a class="mono" href={e.link}>{outside ? bare(e.link) : 'Read the write-up'}</a>}
+  </div>
+  <ul>{e.points.map((x) => <li>{x}</li>)}{e.more?.map((x) => <li data-cv>{x}</li>)}</ul>
+  {e.tools && <p class="tools" data-cv={!e.cv ? '' : undefined}><b>Built with:</b> {e.tools}</p>}
+</article>

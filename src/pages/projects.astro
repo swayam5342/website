@@ -1,0 +1,83 @@
+---
+import Arrow from '../components/Arrow.astro';
+import Page from '../layouts/Page.astro';
+import Shot from '../components/Shot.astro';
+import { ALSO, PROJECTS } from '../projects';
+import { SITE, subject } from '../site';
+---
+<Page title="Projects" description="Tools and services built by Swayam Prakash Yadav, with code, project sites and articles.">
+  <div class="wrap page">
+    <div class="head"><h1>Projects <span class="number">{PROJECTS.length}</span></h1><p>What each one does, what it’s made with, and where to find it.</p></div>
+    <project-filter hidden><p class="mono" role="status"></p><button class="btn" type="button">Show all</button></project-filter>
+    <ul class="tiles">
+      {PROJECTS.map((p) => (
+        <li id={p.id}>
+          <div class="shot"><Shot project={p} still /></div>
+          <p class="mono"><button class="act" type="button" data-pick={subject(p.subject).name} aria-pressed="false">{subject(p.subject).name}</button><span class="soft">{p.madeWith.map((t, i) => <>{i > 0 && ', '}<button type="button" data-pick={t} aria-pressed="false">{t}</button></>)}</span></p>
+          <h2>{p.name}</h2>
+          <p class="what">{p.what}</p>
+          {p.note && <p class="soft note">{p.note}.</p>}
+          <p class="links">
+            {p.site && <a href={p.site}>Site <Arrow /></a>}
+            {p.code && <a href={p.code}>Code <Arrow /></a>}
+            {p.article && <a href={`/writing/${p.article}/`}>Article <Arrow way="right" /></a>}
+          </p>
+        </li>
+      ))}
+    </ul>
+    <div class="head also"><h2>Also on GitHub</h2><p><a href={`${SITE.github}?tab=repositories`}>Every repo</a></p></div>
+    <ul class="grid">{ALSO.map((a) => <li><a href={`${SITE.github}/${a.repo}`}><b>{a.name}</b>{a.what}</a></li>)}</ul>
+  </div>
+</Page>
+<script>
+  // The subject and tools on a card are buttons: one shows every project that has it, and pressing it again shows them all.
+  customElements.define('project-filter', class extends HTMLElement {
+    connectedCallback() {
+      const cards = [...document.querySelectorAll<HTMLElement>('.tiles > li')], picks = [...document.querySelectorAll<HTMLElement>('.tiles [data-pick]')], status = this.querySelector('p')!;
+      let pick = '';
+      const show = (next: string) => {
+        pick = next;
+        picks.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.pick === pick)));
+        cards.forEach((c) => { c.hidden = !!pick && !c.querySelector('[aria-pressed=true]'); });
+        const n = cards.filter((c) => !c.hidden).length;
+        this.hidden = !pick;
+        status.textContent = pick && `${pick}: ${n} ${n === 1 ? 'project' : 'projects'}`;
+        if (pick) this.scrollIntoView({ block: 'nearest' });
+        history.replaceState(null, '', pick ? `#show=${encodeURIComponent(pick)}` : location.pathname);
+      };
+      // The home page links here with a label already chosen.
+      const fromAddress = () => {
+        const asked = location.hash.startsWith('#show=') && picks.find((b) => `#show=${encodeURIComponent(b.dataset.pick!)}` === location.hash);
+        if (asked) show(asked.dataset.pick!);
+      };
+      addEventListener('hashchange', fromAddress);
+      fromAddress();
+      picks.forEach((b) => b.addEventListener('click', () => show(b.dataset.pick === pick ? '' : b.dataset.pick!)));
+      this.querySelector('button')!.addEventListener('click', () => { show(''); picks[0].focus({ preventScroll: true }); });
+    }
+  });
+</script>
+<style>
+  project-filter { display: flex; align-items: center; gap: 18px; margin-bottom: 26px; scroll-margin: 24px; }
+  .tiles .mono button { position: relative; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+  /* A larger area to tap than the word itself. */
+  .tiles .mono button::after { content: ''; position: absolute; inset: -9px -3px; }
+  .tiles .mono .act { color: var(--act); }
+  .tiles .mono button:hover, .tiles .mono [aria-pressed='true'] { color: var(--act); text-decoration: underline; text-underline-offset: 4px; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 350px), 1fr)); gap: 30px; margin: 0; padding: 0; list-style: none; }
+  .tiles li { display: flex; flex-direction: column; border: 1px solid var(--line); background: var(--raise); }
+  .shot { aspect-ratio: 16 / 10; overflow: hidden; background: var(--bg); border-bottom: 1px solid var(--line); }
+  .shot :global(canvas) { height: 100%; }
+  .tiles .mono { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 14px; padding: 18px 20px 0; }
+  .tiles h2 { font-size: 30px; padding: 12px 20px 8px; }
+  .what { padding: 0 20px; }
+  .note { padding: 8px 20px 0; font-size: 16px; }
+  .links { display: flex; gap: 24px; margin-top: auto; padding: 16px 20px 18px; }
+  .links a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 600; text-decoration: none; }
+  .links a:hover { color: var(--act); }
+  .also { margin-top: 60px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 0; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+  .grid a { display: block; height: 100%; padding: 18px 20px 20px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); text-decoration: none; }
+  .grid a:hover { background: var(--i1); color: var(--on-i1); }
+  .grid b { display: block; margin-bottom: 4px; font-size: 21px; font-weight: 500; letter-spacing: -0.03em; }
+</style>

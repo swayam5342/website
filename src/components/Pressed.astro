@@ -1,0 +1,16 @@
+---
+/** A cover drawn in the page. With `again`, clicking it presses a new one. */
+import type { Pattern } from '../press/covers';
+interface Props { title: string; pattern: Pattern; again?: boolean }
+const { title, pattern, again = false } = Astro.props;
+---
+<pressed-cover data-title={title} data-pattern={pattern} data-again={again ? '' : undefined}>
+  <canvas aria-hidden="true"></canvas>
+  {again && <button class="btn" type="button">Press another</button>}
+</pressed-cover>
+<script>import '../elements/pressed';</script>
+<style>
+  pressed-cover { display: block; position: relative; height: 100%; }
+  canvas { width: 100%; }
+  button { position: absolute; left: 16px; bottom: 16px; }
+</style>

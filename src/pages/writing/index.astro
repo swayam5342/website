@@ -1,0 +1,102 @@
+---
+import Arrow from '../../components/Arrow.astro';
+import Page from '../../layouts/Page.astro';
+import { allWriting } from '../../pieces';
+import { SUBJECTS, subject } from '../../site';
+const writing = await allWriting();
+const month = (d: Date) => d.toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+const day = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+const months = [...new Set(writing.map((w) => month(w.data.published)))].map((name) => ({ name, pieces: writing.filter((w) => month(w.data.published) === name) }));
+---
+<Page title="Writing" description="Articles on security, systems, backend work and AI tools.">
+  <header class="band"><div class="wrap">
+    <p class="mono"><span>01 /</span> Writing</p>
+    <h1>Field reports.</h1>
+    <p>What I built, what broke, and what I found inside.</p>
+  </div></header>
+  <div class="wrap articles">
+    <aside>
+      <p class="mono soft">Subjects</p>
+      <div role="group" aria-label="Filter by subject">
+        <button type="button" data-pick="" aria-pressed="true">All writing <span>{writing.length}</span></button>
+        {SUBJECTS.map((s) => <button type="button" data-pick={`subject-${s.id}`} aria-pressed="false">{s.name} <span>{writing.filter((w) => w.data.subject === s.id).length}</span></button>)}
+      </div>
+      <p class="rss"><a class="go" href="/feed.xml">RSS feed <Arrow /></a></p>
+    </aside>
+    <div>
+      <input type="search" placeholder="Search articles" aria-label="Search articles" />
+      <p class="mono soft line"><span role="status" data-total>{writing.length} articles</span><span>Newest first</span></p>
+      {months.map((m) => (
+        <section>
+          <h2>{m.name}</h2>
+          {m.pieces.map((w) => (
+            <article data-subject={w.data.subject} data-topics={w.data.topics.join(' ')} data-words={`${w.data.title} ${w.data.opening} ${w.data.topics.join(' ')}`.toLowerCase()}>
+              <time class="mono soft" datetime={w.data.published.toISOString().slice(0, 10)}>{day(w.data.published)}</time>
+              <div>
+                <p class="mono act">{subject(w.data.subject).name}</p>
+                <h3><a href={`/writing/${w.id}/`}>{w.data.title}</a></h3>
+                <p class="soft">{w.data.opening}</p>
+                <p class="topics">{w.data.topics.map((t) => <a href={`#${t}`} data-pick={t}>{t}</a>)}</p>
+              </div>
+            </article>
+          ))}
+        </section>
+      ))}
+      <p class="none" hidden>Nothing matches. Choose All writing to start again.</p>
+    </div>
+  </div>
+</Page>
+<script>
+  const page = document.querySelector('.articles')!, cards = [...page.querySelectorAll<HTMLElement>('[data-words]')], picks = [...page.querySelectorAll<HTMLElement>('[data-pick]')];
+  const box = page.querySelector<HTMLInputElement>('input[type=search]')!, none = page.querySelector<HTMLElement>('.none')!, total = page.querySelector('[data-total]')!;
+  let pick = '';
+  function show() {
+    const words = box.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const picked = (c: HTMLElement) => !pick || (pick.startsWith('subject-') ? `subject-${c.dataset.subject}` === pick : c.dataset.topics!.split(' ').includes(pick));
+    let n = 0;
+    for (const c of cards) { c.hidden = !picked(c) || !words.every((w) => c.dataset.words!.includes(w)); if (!c.hidden) n++; }
+    page.querySelectorAll('section').forEach((s) => { s.hidden = !s.querySelector('[data-words]:not([hidden])'); });
+    none.hidden = n > 0;
+    total.textContent = `${n} ${n === 1 ? 'article' : 'articles'}`;
+    picks.forEach((p) => (p.tagName === 'BUTTON' ? p.setAttribute('aria-pressed', String(p.dataset.pick === pick)) : p.toggleAttribute('aria-current', p.dataset.pick === pick)));
+  }
+  picks.forEach((p) => p.addEventListener('click', (e) => { if (p.tagName === 'A') e.preventDefault(); pick = p.dataset.pick === pick ? '' : p.dataset.pick!; if (!pick) box.value = ''; show(); }));
+  box.addEventListener('input', show);
+  const fromAddress = () => {
+    const asked = decodeURIComponent(location.hash.slice(1));
+    if (asked && picks.some((p) => p.dataset.pick === asked)) { pick = asked; show(); }
+  };
+  addEventListener('hashchange', fromAddress);
+  fromAddress();
+</script>
+<style>
+  .articles { display: grid; grid-template-columns: 215px minmax(0, 1fr); gap: 30px 68px; padding-block: 50px 100px; }
+  aside button { display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 48px; padding: 0; border: 0; border-bottom: 1px solid var(--line); background: none; text-align: left; cursor: pointer; font-size: 16px; }
+  aside > div { margin-top: 14px; }
+  aside button span { font: 14px var(--code); color: var(--soft); }
+  aside button:hover { color: var(--act); }
+  aside [aria-pressed='true'] { padding: 0 12px; border-color: var(--ink); background: var(--ink); color: var(--bg); }
+  aside [aria-pressed='true'] span { color: inherit; }
+  .rss { margin-top: 26px; }
+  input { width: 100%; min-height: 50px; padding: 0 16px; border: 1px solid var(--line); border-radius: 0; background: var(--raise); }
+  .line { display: flex; justify-content: space-between; margin: 18px 0 44px; }
+  h2 { padding-bottom: 18px; border-bottom: 1px solid var(--line); font-size: 23px; letter-spacing: -0.03em; }
+  section + section { margin-top: 26px; }
+  article { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 8px 26px; padding: 30px 0 34px; border-bottom: 1px solid var(--line); }
+  h3 { font-size: 28px; margin: 10px 0 12px; }
+  h3 a { text-decoration: none; }
+  h3 a:hover { color: var(--act); }
+  article p.soft { max-width: 66ch; }
+  .topics { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 16px; }
+  .topics a { padding: 4px 8px; background: var(--wash); color: var(--soft); font: 14px var(--code); text-decoration: none; }
+  .topics a:hover, .topics a[aria-current] { background: var(--act); color: var(--bg); }
+  .none { padding: 26px 0; }
+  @media (max-width: 860px) {
+    .articles { grid-template-columns: minmax(0, 1fr); }
+    aside > div { display: flex; flex-wrap: wrap; gap: 8px; }
+    aside button { width: auto; gap: 10px; padding: 0 13px; border: 1px solid var(--line); }
+    aside [aria-pressed='true'] { padding: 0 13px; }
+    .rss { display: none; }
+  }
+  @media (max-width: 560px) { article { grid-template-columns: minmax(0, 1fr); } h3 { font-size: 25px; } }
+</style>

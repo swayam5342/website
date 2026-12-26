@@ -1,0 +1,22 @@
+---
+import { PORTS } from '../logic/knock';
+---
+<port-knock class="game" tabindex="0" aria-label="Port Knock. Repeat the order in which the ports light up.">
+  <div class="screen"><div class="ports">{PORTS.map((p, i) => <button type="button" aria-label={`Port ${p}`}><small aria-hidden="true">{i + 1}</small>{p}</button>)}</div><div class="cover"><p class="note">The door only opens to the right knock.</p><button class="btn main" type="button" data-start>Start</button></div></div>
+  <div class="panel">
+    <div><span>Ports remembered</span><b data-points>0</b></div><div><span>This knock</span><b data-length>0</b></div><div><span>Best</span><b data-best>0</b></div>
+    <p class="say" role="status">Watch, then repeat.</p>
+    <p>Click the ports, or press 1 to 9.</p>
+    <p class="soft">Each round plays the same knock with one more port on the end, a little faster. One wrong port ends the game.</p>
+  </div>
+</port-knock>
+<script>import '../games/port-knock';</script>
+<style is:global>
+  port-knock .screen { display: grid; place-items: center; padding: 26px; background: var(--wash); }
+  .ports { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: min(100%, 560px); }
+  .ports button { position: relative; aspect-ratio: 4 / 3; padding: 0; border: 1px solid var(--ink); border-radius: 0; background: var(--bg); font-size: clamp(22px, 2.6vw, 34px); letter-spacing: -0.04em; cursor: pointer; touch-action: manipulation; }
+  .ports small { position: absolute; left: 10px; top: 7px; color: var(--soft); font: 14px var(--code); }
+  .ports .on { background: var(--i2); color: #17061f; }
+  .ports .missed { background: var(--i1); color: #17061f; }
+  .ports .on small, .ports .missed small { color: inherit; }
+</style>

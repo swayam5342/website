@@ -1,0 +1,40 @@
+---
+title: Rows or columns
+opening: Two loops read the same 256 numbers and do the same sums. One of them can make eight times as many trips to memory.
+order: 5
+kind: Machines
+pattern: grid
+madeWith: [TypeScript, Canvas]
+---
+
+## Memory comes in lines
+
+When a processor asks for one number, the memory system doesn't fetch one number. It fetches a whole line of neighbours and keeps them in a small fast store called the cache. If the next number you want is in that line, it's already there.
+
+A grid is stored as one long run, row after row. So the number to the right is a neighbour, and the number below is a whole row away.
+
+```c
+for (int row = 0; row < 16; row++)
+  for (int col = 0; col < 16; col++)
+    sum += grid[row][col];   // swap the two loops to walk down columns
+```
+
+## Walk the grid
+
+This grid is 16 by 16, and each line holds 8 numbers. Play it one way, then the other.
+
+<Walk heading="Count the trips" />
+
+The walk above made <Live of="walkTrips">256</Live> trips and moved <Live of="walkMoved">2048</Live> numbers, with room for <Live of="walkLines">8</Live> lines.
+
+## The cliff at sixteen
+
+Going down a column touches 16 different lines before it returns to the first one. If the cache holds 16 or more, the first line is still there when you come back. If it holds 14, it isn't, and neither is any other: each line is thrown out just before it's needed again.
+
+So the count doesn't improve little by little as the cache grows. It stays at 256 until the cache holds 16 lines, then drops to 32.
+
+<Aside>This model always drops the line used longest ago. Real caches approximate that rule, and also fetch ahead when they spot a steady pattern, so real cliffs are less sharp.</Aside>
+
+## What to take from it
+
+Walking along rows costs 32 trips even with the smallest cache here. Nothing about the sums changed. The order did, and the order now matches the way the numbers are laid out.

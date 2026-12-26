@@ -1,0 +1,10 @@
+---
+import { SKILLS } from '../resume';
+---
+<dl>{SKILLS.map((s) => <div><dt>{s.name}</dt><dd>{s.items.join(', ')}</dd></div>)}</dl>
+<style>
+  dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); margin: 0; border-left: 1px solid var(--line); border-top: 1px solid var(--line); }
+  div { padding: 20px 22px 24px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--bg); }
+  dt { font-size: 22px; font-weight: 500; letter-spacing: -0.03em; margin-bottom: 8px; }
+  dd { margin: 0; color: var(--soft); }
+</style>

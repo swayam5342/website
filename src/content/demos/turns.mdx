@@ -1,0 +1,34 @@
+---
+title: Is taking turns fair?
+opening: Sharing a processor in short turns makes a computer feel quick. It can also make the average job wait longer.
+order: 6
+kind: Systems
+pattern: blocks
+madeWith: [TypeScript, Canvas]
+---
+
+## Four jobs, one processor
+
+Suppose four jobs arrive together. They need 5, 6, 3 and 2 units of time. Run them in order and the last job, which is also the shortest, waits 14 units to do 2 units of work.
+
+Taking turns seems kinder. Each job runs for a moment, then goes to the back of the line. Operating systems call this round robin.
+
+## Measure it
+
+<Turns heading="Four jobs, two plans" />
+
+With the settings above, the average wait goes from <Live of="waitOrder">7.5</Live> to <Live of="waitTurns">8.25</Live>. The average time to a first response goes from <Live of="firstOrder">7.5</Live> to <Live of="firstTurns">1.5</Live>.
+
+Those are two different questions. Waiting counts all the time a job is ready but not running. First response counts only the time before it runs at all. A person pressing a key cares about the second.
+
+## The length of a turn
+
+Drag the turn length up to 6 and the two plans become the same. Every job finishes inside its first turn, so nobody goes to the back of the line.
+
+Short turns answer faster, but they aren't free. A real processor spends time swapping one job out and the next one in.
+
+<Aside>The tool above leaves out the cost of swapping. Real turns are usually a few milliseconds long, so that swapping stays a small part of the total.</Aside>
+
+## So is it fair?
+
+It's fair about attention: everyone gets a look in early. It isn't fair about finishing. When jobs are the same length, taking turns makes nearly all of them finish late together. Set every job to 5 and see.

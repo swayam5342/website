@@ -1,0 +1,39 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import Aside from '../../components/Aside.astro';
+import Live from '../../components/Live.astro';
+import Maths from '../../components/Maths.astro';
+import PieceCard from '../../components/PieceCard.astro';
+import Reading from '../../components/Reading.astro';
+import Page from '../../layouts/Page.astro';
+import { allWriting } from '../../pieces';
+import { showDate, subject } from '../../site';
+
+export async function getStaticPaths() {
+  return (await allWriting()).map((piece) => ({ params: { id: piece.id }, props: { piece } }));
+}
+interface Props { piece: CollectionEntry<'writing'> }
+const { piece } = Astro.props;
+const { title, opening, published, topics } = piece.data, kind = subject(piece.data.subject);
+const { Content, headings } = await render(piece);
+/** Closest first: shared topics, then the same subject. */
+const related = (await allWriting())
+  .filter((w) => w.id !== piece.id)
+  .map((w) => ({ w, near: w.data.topics.filter((t) => topics.includes(t)).length * 2 + Number(w.data.subject === kind.id) }))
+  .sort((a, b) => b.near - a.near).slice(0, 3).map((r) => r.w);
+---
+<Page title={title} description={opening} picture={`/covers/${piece.id}-link.png`}>
+  <Reading title={title} opening={opening} headings={headings} back={{ href: '/writing/', name: 'Writing' }} facts={[kind.name, showDate(published)]} share>
+    <Content components={{ Aside, Live, Maths }} />
+    <Fragment slot="end">
+      {topics.length > 0 && <div class="filed"><b>Filed under</b><div class="chips">{topics.map((t) => <a href={`/writing/#${t}`}>{t}</a>)}</div></div>}
+      <section class="more"><h2>Read next</h2><div>{related.map((r) => <PieceCard piece={r} />)}</div></section>
+    </Fragment>
+  </Reading>
+</Page>
+<style>
+  .filed { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; padding: 20px 0; border-top: 1px solid var(--line); }
+  .more { padding: 40px 0 88px; }
+  .more h2 { font-size: 40px; margin-bottom: 24px; }
+  .more > div { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 28px; }
+</style>

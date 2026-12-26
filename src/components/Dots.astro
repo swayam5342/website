@@ -1,0 +1,22 @@
+---
+interface Props { heading?: string }
+const { heading = 'Three inks' } = Astro.props;
+---
+<dot-bench class="bench wide">
+  <h3>{heading}</h3>
+  <div class="controls">
+    <label>Picture<select name="picture"><option value="ball">Ball</option><option value="fold">Folded rock</option><option value="ramp">Smooth ramp</option></select></label>
+    <label>Method<select name="method"><option value="nearest">Nearest ink</option><option value="random">Random bar</option><option value="ordered" selected>Repeating grid</option><option value="passed-on">Pass the error on</option></select></label>
+    <label>Inks <output name="inksOut">3</output><input type="range" name="inks" min="1" max="3" value="3" /></label>
+    <label>Dot size <output name="sizeOut">6</output><input type="range" name="size" min="2" max="14" value="6" /></label>
+  </div>
+  <div class="stage"><canvas tabindex="0" role="img" aria-label="The picture in dots. Use the arrow keys to move to another dot."></canvas><i></i></div>
+  <p class="why" role="status"></p>
+</dot-bench>
+<script>import '../elements/dots';</script>
+<style>
+  .stage { position: relative; height: 360px; overflow: hidden; }
+  canvas { width: 100%; height: 100%; cursor: crosshair; touch-action: pan-y; }
+  i { position: absolute; border: 2px solid var(--bg); outline: 2px solid var(--ink); pointer-events: none; }
+  .why { min-height: 3em; }
+</style>

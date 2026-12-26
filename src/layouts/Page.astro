@@ -1,0 +1,151 @@
+---
+import '@fontsource-variable/red-hat-mono/wght.css';
+import '../styles/site.css';
+import { SITE } from '../site';
+import { SCHEMES } from '../schemes';
+
+const colours = [{ id: '', name: 'Original', i1: '#a8dfe2', i2: ['#ff0884'], i3: ['#22042e'] }, ...SCHEMES];
+
+interface Props { title?: string; description?: string; picture?: string }
+const { title, description = SITE.description, picture = '/covers/site-link.png' } = Astro.props;
+const full = title ? `${title}, ${SITE.short}` : SITE.name;
+const here = new URL(Astro.url.pathname, Astro.site);
+const menu = [
+  { href: '/', name: 'Index' },
+  { href: '/about/', name: 'About' },
+  { href: '/writing/', name: 'Writing' },
+  { href: '/projects/', name: 'Projects' },
+  { href: '/resume/', name: 'Résumé' },
+  { href: '/demos/', name: 'Demos' },
+  { href: '/arcade/', name: 'Arcade' },
+];
+const on = (href: string) => ((href === '/' ? Astro.url.pathname === '/' : Astro.url.pathname.startsWith(href)) ? 'page' : undefined);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{full}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={here} />
+    <link rel="icon" type="image/png" href="/covers/icon.png" />
+    <link rel="alternate" type="application/rss+xml" title={SITE.name} href="/feed.xml" />
+    <meta property="og:title" content={title ?? SITE.name} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={here} />
+    <meta property="og:image" content={new URL(picture, Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="/schemes.css" />
+    <script is:inline>try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; const s = localStorage.getItem('scheme'); if (s) document.documentElement.dataset.scheme = s; } catch {}</script>
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="top">
+      <div class="wrap">
+        <a class="me" href="/"><img src="/covers/icon.png" alt="" width="36" height="36" /><span><b class="full">{SITE.name}</b><b class="brief">{SITE.short}</b><small>Systems and security</small></span></a>
+        <nav aria-label="Main">{menu.map((m) => <a href={m.href} aria-current={on(m.href)}>{m.name}</a>)}</nav>
+        <div class="keys">
+          <button type="button" data-search aria-label="Search the site (Control or Command K)" title="Search (Ctrl K)">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" /><path d="m13 13 5 5" /></svg>
+          </button>
+          <details class="look">
+            <summary aria-label="Light, dark and colours" title="Light, dark and colours"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" /><path class="half" d="M10 3a7 7 0 0 1 0 14z" /></svg></summary>
+            <div>
+              <div class="modes" role="group" aria-label="Light or dark"><button type="button" data-mode="light" aria-pressed="false">Light</button><button type="button" data-mode="dark" aria-pressed="false">Dark</button></div>
+              <div class="colours" role="group" aria-label="Colours">
+                {colours.map((c) => <button type="button" data-pick={c.id} aria-pressed="false"><i style={`background: linear-gradient(90deg, ${c.i1} 33.3%, ${c.i2[0]} 33.3% 66.6%, ${c.i3[0]} 66.6%)`}></i>{c.name}</button>)}
+              </div>
+            </div>
+          </details>
+          <details class="more">
+            <summary>More <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v16M2 10h16" /></svg></summary>
+            <div>
+              <span class="small">{menu.map((m) => <a href={m.href} aria-current={on(m.href)}>{m.name}</a>)}</span>
+              <a href={SITE.blog}>Blog</a>
+              <a href={SITE.github}>GitHub</a>
+              <a href={SITE.linkedin}>LinkedIn</a>
+              <a href="/feed.xml">RSS feed</a>
+            </div>
+          </details>
+        </div>
+      </div>
+    </header>
+    <main id="content"><slot /></main>
+    <footer>
+      <div class="wrap">
+        <p class="big"><a href="/about/">Say hello<span>.</span></a></p>
+        <div class="foot">
+          <span>© {new Date().getUTCFullYear()} {SITE.name}</span>
+          <nav aria-label="Footer">{menu.slice(1).map((m) => <a href={m.href}>{m.name}</a>)}<a href={SITE.blog}>Blog</a><a href={SITE.github}>GitHub</a><a href={SITE.linkedin}>LinkedIn</a><a href="/feed.xml">RSS</a></nav>
+        </div>
+      </div>
+    </footer>
+    <dialog class="search" aria-label="Search">
+      <form method="dialog"><input type="search" placeholder="Search articles, projects, demos and games" aria-label="Search" /><button class="btn">Close</button></form>
+      <ul></ul>
+      <p class="soft" role="status"></p>
+    </dialog>
+  </body>
+</html>
+<script>import '../elements/shell'; import '../elements/schemes';</script>
+<style>
+  .skip { position: absolute; left: -999px; }
+  .skip:focus { left: 8px; top: 8px; z-index: 9; background: var(--bg); padding: 10px 14px; }
+  .top { border-bottom: 1px solid var(--line); background: var(--bg); }
+  .top .wrap { display: flex; align-items: stretch; gap: 0 26px; height: 88px; }
+  .me { display: flex; align-items: center; gap: 13px; margin-right: auto; text-decoration: none; font: 13px/1.35 var(--code); }
+  .me b { display: block; font-weight: 700; }
+  .me .brief { display: none; }
+  @media (max-width: 560px) { .me .full, .me small { display: none; } .me .brief { display: block; font-size: 16px; } }
+  .me small { font-size: 13px; color: var(--soft); }
+  .me img { image-rendering: pixelated; }
+  .top nav { display: flex; gap: 25px; }
+  .top nav a { display: flex; align-items: center; font-size: 15.5px; text-decoration: none; }
+  .top nav a:hover { color: var(--act); }
+  .top nav a[aria-current] { text-decoration: underline 2px var(--act); text-underline-offset: 6px; }
+  .keys { display: flex; align-items: center; gap: 8px; }
+  .keys button, summary { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--line); background: none; cursor: pointer; }
+  .keys button:hover, summary:hover { border-color: var(--ink); }
+  svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+  .half { fill: currentColor; stroke: none; }
+  details { position: relative; }
+  summary { grid-auto-flow: column; gap: 10px; width: auto; padding: 0 12px 0 14px; list-style: none; font: 14px var(--code); }
+  summary::-webkit-details-marker { display: none; }
+  .more[open] summary svg { rotate: 45deg; }
+  details > div { position: absolute; right: 0; top: 54px; z-index: 5; display: flex; flex-direction: column; min-width: 210px; padding: 8px; background: var(--bg); border: 1px solid var(--ink); }
+  details a { padding: 10px 12px; text-decoration: none; }
+  details a:hover, details a[aria-current] { background: var(--wash); color: var(--act); }
+  .small { display: none; }
+  .look summary { width: 44px; padding: 0; }
+  .keys .modes { display: grid; grid-template-columns: 1fr 1fr; padding-bottom: 8px; margin-bottom: 6px; border-bottom: 1px solid var(--line); }
+  .keys .modes button { width: auto; font-size: 16px; }
+  .keys .colours button { display: flex; align-items: center; gap: 12px; width: 100%; height: 38px; padding: 0 10px; border: 0; font-size: 16px; }
+  .keys .colours button:hover { background: var(--wash); }
+  .keys .look [aria-pressed='true'], .keys .look [aria-pressed='true']:hover { background: var(--ink); color: var(--bg); }
+  .colours i { flex: none; width: 42px; height: 18px; border: 1px solid var(--line); }
+  footer { background: #17161a; color: #f4f5f0; padding: 44px 0 34px; }
+  .big { font-size: clamp(64px, 10.5vw, 158px); line-height: 1.05; letter-spacing: -0.065em; }
+  .big a { text-decoration: none; }
+  .big span { color: var(--night-act); }
+  .big a:hover { color: var(--night-act); }
+  .foot { display: flex; flex-wrap: wrap; gap: 14px 30px; justify-content: space-between; margin-top: 40px; padding-top: 24px; border-top: 1px solid #45434a; font: 14px/1.5 var(--code); }
+  .foot nav { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+  .foot a { text-decoration: none; }
+  .foot a:hover { color: var(--night-act); }
+  .search { width: min(680px, calc(100vw - 32px)); max-height: 80vh; margin-top: 9vh; padding: 20px; border: 1px solid var(--ink); background: var(--bg); color: var(--ink); }
+  .search::backdrop { background: color-mix(in srgb, var(--i3) 55%, transparent); }
+  .search form { display: flex; gap: 10px; }
+  .search input { flex: 1; min-height: 46px; padding: 0 12px; border: 1px solid var(--ink); border-radius: 0; background: var(--bg); }
+  .search ul { list-style: none; margin: 14px 0 0; padding: 0; }
+  .search :global(li a) { display: block; padding: 11px 12px; text-decoration: none; }
+  .search :global(li a:hover), .search :global(li a:focus-visible) { background: var(--wash); color: var(--act); }
+  .search :global(li small) { display: block; font-size: 15px; opacity: 0.75; }
+  .search p { padding: 8px 12px 0; }
+  @media (max-width: 1080px) {
+    .top .wrap { height: 76px; }
+    .top nav { display: none; }
+    .small { display: contents; }
+  }
+  @media print { header, footer, .skip { display: none !important; } }
+</style>

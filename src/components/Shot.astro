@@ -1,0 +1,24 @@
+---
+/** A project's own screenshot or silent demo video. Videos play only while on screen. */
+import type { Project } from '../projects';
+import Pressed from './Pressed.astro';
+import { subject } from '../site';
+interface Props { project: Project; /** Show the picture even when there is a video. */ still?: boolean }
+const { project: p, still } = Astro.props;
+---
+{p.video && !still ? (
+  <demo-film><video src={`/media/${p.video}`} poster={`/media/${p.image}`} muted loop playsinline preload="none" aria-label={`${p.name} in use`}></video></demo-film>
+) : p.image ? <img src={`/media/${p.image}`} alt={`${p.name} in use`} loading="lazy" decoding="async" /> : <Pressed title={p.name} pattern={subject(p.subject).pattern} />}
+<script>
+  customElements.define('demo-film', class extends HTMLElement {
+    connectedCallback() {
+      const film = this.querySelector('video')!;
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) { film.controls = true; return; }
+      new IntersectionObserver(([e]) => { if (e.isIntersecting) film.play().catch(() => { film.controls = true; }); else film.pause(); }, { threshold: 0.35 }).observe(this);
+    }
+  });
+</script>
+<style>
+  demo-film { display: block; height: 100%; }
+  video, img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 0 0; }
+</style>

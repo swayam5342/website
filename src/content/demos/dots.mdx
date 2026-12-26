@@ -1,0 +1,56 @@
+---
+title: Three inks are enough
+opening: Every picture on this site uses only three colours. The shading you see is an argument between each dot and a small grid of numbers.
+order: 4
+kind: Pictures
+pattern: ripples
+madeWith: [TypeScript, Canvas]
+---
+
+## One dot, one decision
+
+A printer with three inks can't print a colour halfway between two of them. It can only choose. If it always picks the nearest ink, a smooth picture breaks into flat patches with hard edges.
+
+The trick is to stop asking which ink is nearest. Ask instead how far the tone has travelled from one ink to the next, and compare that with a bar. Over the bar, the dot takes the darker ink. Under it, the lighter one.
+
+If every dot uses the same bar, nothing is gained. If neighbouring dots use different bars, a tone 30% of the way along clears about 30% of them, and from a distance your eye does the mixing.
+
+## Try the four ways
+
+Move across the picture and each dot explains itself. Switch the method and watch the same ball change character.
+
+<Dots heading="A picture in dots" />
+
+The dot you last touched wanted a tone of <Live of="tone">1.50</Live> and faced a bar of <Live of="bar">50%</Live>, so it printed <Live of="dot">cyan</Live>.
+
+## Where the bars come from
+
+A random bar works, but it looks like static. The site uses a grid of 8 by 8 bars that repeats across the picture. It holds 64 different heights, arranged so that dots near each other get bars far apart.
+
+<Aside>The grid is usually called a Bayer matrix, after Bryce Bayer, who published it in 1973.</Aside>
+
+You can build it by doubling. Start with a single zero. Make four copies, multiply each by four, and add a different small number to each copy:
+
+```ts
+const add = [[0, 2], [3, 1]];
+
+function double(grid: number[][]) {
+  const top = grid.map((row) => [
+    ...row.map((v) => 4 * v + add[0][0]),
+    ...row.map((v) => 4 * v + add[0][1]),
+  ]);
+  const bottom = grid.map((row) => [
+    ...row.map((v) => 4 * v + add[1][0]),
+    ...row.map((v) => 4 * v + add[1][1]),
+  ]);
+  return [...top, ...bottom];
+}
+
+double(double(double([[0]])));  // 8 by 8
+```
+
+## Passing the error on
+
+The fourth method has no grid. Each dot takes the nearest ink, works out how wrong that was, and hands the error to the neighbours that haven't been decided yet. It keeps the most detail.
+
+It also means every dot depends on the ones before it. Change one corner and the change can ripple through the rest. That's why the moving picture on the home page uses the grid: each dot can be worked out alone, so when you push one part, the rest stays still.

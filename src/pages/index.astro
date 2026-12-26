@@ -1,0 +1,147 @@
+---
+import Arrow from '../components/Arrow.astro';
+import Cover from '../components/Cover.astro';
+import Hero from '../components/Hero.astro';
+import Shot from '../components/Shot.astro';
+import Skills from '../components/Skills.astro';
+import { GAMES } from '../games';
+import Page from '../layouts/Page.astro';
+import { allDemos, allWriting } from '../pieces';
+import { PROJECTS } from '../projects';
+import { count, showDate, subject } from '../site';
+
+const writing = await allWriting(), demos = await allDemos(), [lead, ...rest] = writing;
+/** The projects page, showing only what has this label. */
+const only = (label: string) => `/projects/#show=${encodeURIComponent(label)}`;
+const shown = PROJECTS.filter((p) => p.home);
+---
+<Page>
+  <Hero />
+  <nav class="doors wrap" aria-label="Sections">
+    <a href="/writing/"><span class="mono">01 / Read</span><b>Articles <Arrow /></b></a>
+    <a href="#work"><span class="mono">02 / Build</span><b>Selected projects <Arrow way="down" /></b></a>
+    <a href="/arcade/"><span class="mono">03 / Play</span><b>The arcade <Arrow /></b></a>
+    <a href="/resume/"><span class="mono">04 / Meet</span><b>Résumé <Arrow /></b></a>
+  </nav>
+
+  <section class="wrap notes">
+    <p class="tag"><b>01</b>Writing</p>
+    <div class="head"><h2>Things I’ve taken apart</h2><a class="go" href="/writing/">All {writing.length} articles <Arrow /></a></div>
+    <article class="lead">
+      <a class="pic" href={`/writing/${lead.id}/`} tabindex="-1" aria-hidden="true"><Cover of={lead.id} /></a>
+      <div>
+        <p class="mono"><span class="act">{subject(lead.data.subject).name}</span><span class="soft">{showDate(lead.data.published)}</span></p>
+        <h3><a href={`/writing/${lead.id}/`}>{lead.data.title}</a></h3>
+        <p class="soft">{lead.data.opening}</p>
+        <a class="go" href={`/writing/${lead.id}/`}>Read the article <Arrow way="right" /></a>
+      </div>
+    </article>
+    <div class="three">
+      {rest.slice(0, 3).map((w) => (
+        <article>
+          <p class="mono"><span class="act">{subject(w.data.subject).name}</span><span class="soft">{showDate(w.data.published)}</span></p>
+          <h3><a href={`/writing/${w.id}/`}>{w.data.title}</a></h3>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="work" id="work">
+    <div class="wrap">
+      <p class="tag"><b>02</b>Projects</p>
+      <div class="head"><h2>Built to deal with<br />things I can’t trust</h2><a class="go" href="/projects/">All {PROJECTS.length} projects <Arrow /></a></div>
+      <div class="two">
+        {shown.map((p) => (
+          <article>
+            <div class="shot"><Shot project={p} /><i><Arrow /></i></div>
+            <p class="mono"><a class="act" href={only(subject(p.subject).name)}>{subject(p.subject).name}</a><span>{p.madeWith.map((t, i) => <>{i > 0 && ', '}<a href={only(t)}>{t}</a></>)}</span></p>
+            <h3><a href={`/projects/#${p.id}`}>{p.name}</a></h3>
+            <p class="what">{p.what}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap toys">
+    <div>
+      <p class="tag"><b>03</b>Demos and games</p>
+      <h2>Take one apart<br />yourself</h2>
+      <p class="soft">A 6502 computer, a regex engine and a world of falling sand, all running in the page. There are {demos.length} demos and {count(GAMES.length, 'game')}.</p>
+      <p class="both"><a class="btn main" href="/demos/">Open the demos</a><a class="go" href="/arcade/">Visit the arcade <Arrow way="right" /></a></p>
+    </div>
+    <a class="stone" href="/demos/" tabindex="-1" aria-hidden="true"><cut-gem><canvas></canvas></cut-gem></a>
+  </section>
+
+  <section class="wrap box">
+    <details>
+      <summary><span class="tag"><b>04</b>Toolbox</span><span class="says">What I work with, from Go to Kubernetes</span><span class="go">Open the toolbox <Arrow way="down" /></span></summary>
+      <Skills />
+    </details>
+  </section>
+</Page>
+
+<script>import '../elements/gem';</script>
+
+<style>
+  .doors { display: grid; grid-template-columns: repeat(4, 1fr); border: 0; }
+  .doors a { display: flex; flex-direction: column; gap: 18px; padding: 24px 28px 30px; border-block: 1px solid var(--line); text-decoration: none; }
+  .doors a:first-child { padding-left: 0; }
+  .doors a:last-child { padding-right: 0; }
+  .doors a + a { border-left: 1px solid var(--line); }
+  .doors span { color: var(--soft); }
+  .doors b { display: flex; align-items: center; justify-content: space-between; font-size: 21px; font-weight: 400; letter-spacing: -0.02em; }
+  .doors a:hover b { color: var(--act); }
+  .doors a:hover :global(.arrow) { transform: translate(3px, -3px); }
+  .notes { padding-block: 84px 90px; }
+  .mono { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+  .lead { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 30px 60px; align-items: center; padding-bottom: 56px; }
+  .pic { display: block; height: 330px; }
+  .pic :global(picture) { height: 100%; }
+  .lead h3 { font-size: clamp(30px, 2.6vw, 40px); margin: 22px 0 18px; }
+  .lead p.soft { max-width: 58ch; margin-bottom: 16px; }
+  h3 a { text-decoration: none; }
+  h3 a:hover { text-decoration: underline; text-decoration-color: var(--act); }
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); }
+  .three article { padding: 30px 30px 10px; }
+  .three article:first-child { padding-left: 0; }
+  .three article + article { border-left: 1px solid var(--line); }
+  .three h3 { font-size: 25px; letter-spacing: -0.04em; margin-top: 18px; }
+  .work { padding-block: 72px 90px; background: var(--night); color: #f2eff4; --soft: #a9a1b0; --act: var(--night-act); --line: var(--night-line); --ink: #f2eff4; --bg: var(--night); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 56px 34px; }
+  /* The name's link covers the whole card, and the labels sit above it. */
+  .two article { position: relative; }
+  .two h3 a::after { content: ''; position: absolute; inset: 0; }
+  .two h3 a:hover { text-decoration: none; }
+  .two .mono a { position: relative; z-index: 1; padding-block: 9px; margin-block: -9px; text-decoration: none; }
+  .two .mono a:hover { color: var(--act); text-decoration: underline; }
+  .shot { position: relative; aspect-ratio: 16 / 10; margin-bottom: 18px; overflow: hidden; border: 1px solid var(--line); }
+  .shot i { position: absolute; right: 16px; bottom: 16px; display: grid; place-items: center; width: 46px; height: 46px; background: #f4f5f0; font-size: 19px; --act: #17161a; }
+  .two article:has(h3 a:hover) i { background: var(--i1); }
+  .two .mono { color: var(--soft); justify-content: space-between; }
+  .two h3 { font-size: 34px; margin: 12px 0 8px; }
+  .what { color: #cbc4d1; max-width: 56ch; }
+  .toys { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px 80px; align-items: center; padding-block: 90px; }
+  .toys h2 { font-size: clamp(40px, 4.6vw, 68px); margin-bottom: 22px; }
+  .toys p.soft { max-width: 46ch; font-size: 19px; }
+  .both { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 30px; margin-top: 28px; }
+  .stone { display: block; background: var(--night); }
+  cut-gem, cut-gem canvas { display: block; width: 100%; height: 440px; }
+  .box { padding-bottom: 96px; }
+  details { border-block: 1px solid var(--line); }
+  summary { display: grid; grid-template-columns: 220px minmax(0, 1fr) auto; gap: 12px 30px; align-items: center; padding: 28px 0; list-style: none; cursor: pointer; }
+  summary::-webkit-details-marker { display: none; }
+  summary .tag { margin: 0; }
+  .says { font-size: 25px; letter-spacing: -0.03em; }
+  details[open] summary :global(.arrow) { rotate: 180deg; }
+  details > :global(dl) { margin-bottom: 34px; }
+  @media (max-width: 860px) {
+    .doors { grid-template-columns: 1fr 1fr; }
+    .doors a, .doors a:first-child, .doors a:last-child { padding: 18px 16px 20px; border: 1px solid var(--line); margin: 0 -1px -1px 0; }
+    .lead, .three, .two, .toys, summary { grid-template-columns: minmax(0, 1fr); }
+    .pic { height: 220px; }
+    .three article, .three article:first-child { padding: 24px 0; }
+    .three article + article { border-left: 0; border-top: 1px solid var(--line); }
+    cut-gem, cut-gem canvas { height: 300px; }
+  }
+</style>

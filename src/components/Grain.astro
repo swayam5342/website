@@ -1,0 +1,40 @@
+<grain-demo class="bench wide" id="gr-app" tabindex="-1" aria-label="Falling-sand sandbox">
+  <div id="gr-tools" role="toolbar" aria-label="Elements"></div>
+  <div id="gr-stage"><canvas id="gr-sim"></canvas><div id="gr-hint">Pick an element and draw. Try fire on the plank, or acid on the sand.</div></div>
+  <p id="gr-desc"></p>
+  <div class="line">
+    <button class="btn main" id="gr-play" type="button">Pause</button>
+    <button class="btn" id="gr-step" type="button" disabled>Step</button>
+    <button class="btn" id="gr-clear" type="button">Clear</button>
+    <span class="chips"><button type="button" id="gr-mode-draw" aria-pressed="true">Draw</button><button type="button" id="gr-mode-spawn" aria-pressed="false">Place a spawner</button><button type="button" id="gr-chunks" aria-pressed="false">Show chunks</button></span>
+    <label>Brush <output id="gr-size-out">6</output><input type="range" id="gr-size" min="1" max="24" value="6" /></label>
+  </div>
+  <dl><div><dt>Frame rate</dt><dd id="gr-fps">…</dd></div><div><dt>Grains</dt><dd id="gr-count">…</dd></div><div><dt>Chunks awake</dt><dd id="gr-awake">…</dd></div><div><dt>Spawners</dt><dd id="gr-spawns">0</dd></div></dl>
+  <p class="soft">Click the sandbox first and the keyboard works too: 1 to 9 pick an element, S places spawners, Space pauses, N steps, V shows chunks and X clears. Right-click erases.</p>
+</grain-demo>
+<script>
+  import { whenNear } from '../elements/later';
+  customElements.define('grain-demo', class extends HTMLElement {
+    connectedCallback() {
+      whenNear(this, async () => (await import('../demos/grain/ui.js')).boot());
+    }
+  });
+</script>
+<style is:global>
+  #gr-tools { display: grid; grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)); gap: 6px; }
+  #gr-tools .tool { display: flex; align-items: center; gap: 9px; min-height: 46px; padding: 0 12px; border: 1px solid var(--line); background: var(--bg); cursor: pointer; }
+  #gr-tools canvas { width: 18px; height: 18px; }
+  #gr-tools .k { margin-left: auto; color: inherit; opacity: 0.6; font-size: 14px; }
+  #gr-tools .tool:hover { border-color: var(--ink); }
+  #gr-tools [aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+  #gr-stage { position: relative; height: min(560px, 66vh); overflow: hidden; background: #10131a; touch-action: none; cursor: crosshair; }
+  #gr-sim { position: absolute; }
+  #gr-hint { position: absolute; left: 14px; top: 14px; padding: 8px 13px; background: #fff; color: #17061f; pointer-events: none; }
+  #gr-hint.gone { display: none; }
+  grain-demo .line { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  grain-demo .line label { flex: 1 1 150px; }
+  grain-demo .btn:disabled { opacity: 0.4; }
+  grain-demo dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 14px; margin: 0; padding-top: 14px; border-top: 1px solid var(--line); }
+  grain-demo dt { font-size: 15px; color: var(--soft); }
+  grain-demo dd { margin: 0; font-size: 26px; letter-spacing: -0.03em; }
+</style>

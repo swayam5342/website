@@ -1,0 +1,52 @@
+---
+import Canary from '../../components/Canary.astro';
+import CoreSample from '../../components/CoreSample.astro';
+import LeastPrivilege from '../../components/LeastPrivilege.astro';
+import Parity from '../../components/Parity.astro';
+import PortKnock from '../../components/PortKnock.astro';
+import Worm from '../../components/Worm.astro';
+import Page from '../../layouts/Page.astro';
+import { GAMES } from '../../games';
+export const getStaticPaths = () => GAMES.map((game) => ({ params: { id: game.id }, props: { game } }));
+interface Props { game: (typeof GAMES)[number] }
+const { game } = Astro.props;
+const others = [1, 2].map((n) => GAMES[(GAMES.indexOf(game) + n) % GAMES.length]);
+---
+<Page title={game.title} description={game.what} picture={`/covers/${game.id}-link.png`}>
+  <div class="wrap page">
+    <a class="back" href="/arcade/"><span aria-hidden="true">←</span> Arcade</a>
+    <div class="head"><h1>{game.title}</h1><p>{game.what}</p></div>
+    {game.id === 'core-sample' && <CoreSample />}
+    {game.id === 'canary' && <Canary />}
+    {game.id === 'least-privilege' && <LeastPrivilege />}
+    {game.id === 'worm' && <Worm />}
+    {game.id === 'port-knock' && <PortKnock />}
+    {game.id === 'parity' && <Parity />}
+    <p class="next">Next: {others.map((o, i) => <>{i > 0 && ' or '}<a href={`/arcade/${o.id}/`}>{o.title}</a></>)}</p>
+  </div>
+</Page>
+<style is:global>
+  .game { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(260px, 1fr); border: 1px solid var(--ink); outline: none; }
+  .game .screen { position: relative; min-height: 480px; overflow: hidden; border-right: 1px solid var(--ink); }
+  .game .cover { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 24px; background: color-mix(in srgb, var(--bg) 82%, transparent); text-align: center; }
+  .game .note { max-width: 24ch; font-size: 27px; line-height: 1.2; letter-spacing: -0.03em; font-weight: 500; }
+  .game .panel { display: flex; flex-direction: column; gap: 14px; padding: 22px 24px; }
+  .game .panel > div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+  .game .panel b { font-size: 32px; font-weight: 500; letter-spacing: -0.05em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .game .say { min-height: 3em; font-weight: 600; }
+  .game .btn { justify-content: center; }
+  .game .btn:disabled { opacity: 0.4; cursor: default; }
+  core-sample .screen { display: grid; place-items: center; background: var(--wash); }
+  core-sample canvas { width: min(100%, 480px); aspect-ratio: 96 / 132; max-height: 76vh; object-fit: contain; background: var(--bg); touch-action: none; }
+  @media (max-width: 860px) {
+    .game { grid-template-columns: minmax(0, 1fr); }
+    .game .screen { min-height: 0; border-right: 0; border-bottom: 1px solid var(--ink); }
+    canary-game .screen { padding: 14px; }
+    privilege-game svg { height: 520px; }
+  }
+</style>
+<style>
+  .back { display: inline-block; padding: 10px 0; margin: -30px 0 14px; text-decoration: none; }
+  .back:hover { text-decoration: underline; }
+  .next { margin-top: 28px; }
+</style>

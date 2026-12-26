@@ -1,0 +1,32 @@
+---
+import DemoCard from '../../components/DemoCard.astro';
+import Page from '../../layouts/Page.astro';
+import { allDemos } from '../../pieces';
+const demos = await allDemos(), kinds = [...new Set(demos.map((d) => d.data.kind))];
+---
+<Page title="Demos" description="Working models that run in the page: a 6502 computer, a regex engine, a sand world and more.">
+  <div class="wrap page">
+    <div class="top"><div><h1>Demos <span class="number">{demos.length}</span></h1><p>Working models that run in the page. Take them apart, break them, press reset.</p></div><cut-gem><canvas aria-hidden="true"></canvas></cut-gem></div>
+    <div class="chips" role="group" aria-label="Filter demos">
+      <button type="button" data-pick="" aria-pressed="true">Everything</button>
+      {kinds.map((k) => <button type="button" data-pick={k} aria-pressed="false">{k}</button>)}
+    </div>
+    <div class="cards">{demos.map((d) => <DemoCard href={`/demos/${d.id}/`} cover={d.id} title={d.data.title} text={d.data.opening} foot={d.data.madeWith.join(', ')} kind={d.data.kind} />)}</div>
+  </div>
+</Page>
+<script>
+  import '../../elements/gem';
+  const page = document.querySelector('.page cut-gem')!.closest('.page')!, picks = [...page.querySelectorAll<HTMLElement>('[data-pick]')], cards = [...page.querySelectorAll<HTMLElement>('[data-kind]')];
+  picks.forEach((p) => p.addEventListener('click', () => {
+    picks.forEach((q) => q.setAttribute('aria-pressed', String(q === p)));
+    cards.forEach((c) => { c.hidden = !!p.dataset.pick && c.dataset.kind !== p.dataset.pick; });
+  }));
+</script>
+<style>
+  .top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); align-items: end; gap: 20px 40px; margin: -20px 0 28px; }
+  h1 { font-size: clamp(52px, 8vw, 118px); font-weight: 700; letter-spacing: -0.06em; }
+  .top p { font-size: 21px; max-width: 32ch; margin: 18px 0 14px; }
+  cut-gem, cut-gem canvas { display: block; width: 100%; height: 340px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 28px; margin-top: 28px; }
+  @media (max-width: 760px) { .top { grid-template-columns: minmax(0, 1fr); } cut-gem, cut-gem canvas { height: 230px; } }
+</style>

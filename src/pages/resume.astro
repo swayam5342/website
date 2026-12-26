@@ -1,0 +1,144 @@
+---
+import ResumeEntry from '../components/ResumeEntry.astro';
+import Page from '../layouts/Page.astro';
+import { allWriting } from '../pieces';
+import { CERTIFICATES, COMMUNITY, EDUCATION, OPEN_SOURCE, ROLE, SKILLS, SUMMARY, WORK } from '../resume';
+import { SITE } from '../site';
+const bare = (u: string) => u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+const links = [...(SITE.email ? [`mailto:${SITE.email}`] : []), Astro.site!.href, SITE.github, SITE.linkedin];
+const writing = await allWriting();
+const month = (d: Date) => d.toLocaleDateString('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+---
+<Page title="Résumé" description="Projects, open source work, education and skills of Swayam Prakash Yadav.">
+  <div class="wrap page paper" data-view="resume">
+    <div class="tools-row">
+      <div role="group" aria-label="Version">
+        <button type="button" data-show="resume" aria-pressed="true">Résumé</button><button type="button" data-show="cv" aria-pressed="false">CV</button>
+      </div>
+      {[['cyber', 'Cyber security'], ['sde', 'Software (SDE)']].map(([id, name]) => (
+        <a href={`/swayam-prakash-yadav-${id}.pdf`} aria-label={`Download the ${name} résumé as a PDF`} download>
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 4v11m-4.500-4.500L12 15l4.500-4.500M4 16v4h16v-4" /></svg>{name} PDF
+        </a>
+      ))}
+    </div>
+
+    <header>
+      <h1>{SITE.name}</h1>
+      <p class="mono act">{ROLE}</p>
+      <p class="mono contact">{links.map((l) => <a href={l}>{bare(l.replace('mailto:', ''))}</a>)}</p>
+    </header>
+    <p class="summary">{SUMMARY}</p>
+
+    <section>
+      <h2>Education</h2>
+      {EDUCATION.map((e) => (
+        <article class="school"><div class="row"><div class="title"><h3>{e.what}</h3><p class="mono act">{e.where}</p></div><p class="mono when"><span>{e.when}</span><span>{e.grade}</span></p></div></article>
+      ))}
+    </section>
+    <section><h2>Projects</h2>{WORK.map((e) => <ResumeEntry entry={e} />)}</section>
+    <section><h2>Open source</h2>{OPEN_SOURCE.map((e) => <ResumeEntry entry={e} />)}</section>
+    <section>
+      <h2>Skills</h2>
+      <dl>{SKILLS.map((s) => <div><dt>{s.name}</dt><dd>{s.items.join(', ')}</dd></div>)}</dl>
+    </section>
+    <section data-cv>
+      <h2>Writing</h2>
+      <ul class="list">{writing.map((w) => <li><a href={`/writing/${w.id}/`}>{w.data.title}</a><span class="mono">{month(w.data.published)}</span></li>)}</ul>
+    </section>
+    <section data-cv><h2>Community</h2>{COMMUNITY.map((e) => <ResumeEntry entry={e} />)}</section>
+    <section>
+      <h2>Certificates</h2>
+      <ul class="list">{CERTIFICATES.map((c) => <li><span><a href={c.pdf}>{c.what}</a>, <span class="soft">{c.who}</span>{c.check && <>, <a href={c.check} aria-label={`Verify ${c.what}`}>Verify</a></>}</span><span class="mono">{c.when}</span></li>)}</ul>
+    </section>
+  </div>
+</Page>
+<script>
+  // The address ends in #cv while the CV is showing, so either version can be linked to.
+  const paper = document.querySelector<HTMLElement>('.paper')!, picks = paper.querySelectorAll<HTMLElement>('[data-show]');
+  function show(view: string) {
+    if (view === 'cv') document.title = document.title.replace('Résumé', 'CV');
+    paper.dataset.view = view;
+    picks.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.show === view)));
+  }
+  picks.forEach((b) => b.addEventListener('click', () => { show(b.dataset.show!); history.replaceState(null, '', b.dataset.show === 'cv' ? '#cv' : location.pathname); }));
+  // On paper, links within the site need the full address.
+  const site = document.querySelector<HTMLLinkElement>('link[rel=canonical]')?.href, inside = [...paper.querySelectorAll<HTMLAnchorElement>('article a[href^="/"], .list a[href^="/"]')].map((a) => [a, a.getAttribute('href')!] as const);
+  addEventListener('beforeprint', () => { if (site) inside.forEach(([a, to]) => { a.href = new URL(to, site).href; }); });
+  addEventListener('afterprint', () => inside.forEach(([a, to]) => a.setAttribute('href', to)));
+  const fromAddress = () => { if (location.hash === '#cv') show('cv'); };
+  addEventListener('hashchange', fromAddress);
+  fromAddress();
+</script>
+<style is:global>
+  .paper[data-view='resume'] [data-cv] { display: none; }
+  .paper .tools-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 44px; }
+  .paper .tools-row > div { display: flex; }
+  .paper .tools-row button, .paper .tools-row a { display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 17px; border: 1px solid var(--line); border-radius: 0; background: var(--bg); color: var(--soft); font: 14px var(--code); text-decoration: none; cursor: pointer; }
+  .paper .tools-row button + button { border-left: 0; }
+  .paper .tools-row button:hover, .paper .tools-row a:hover { color: var(--act); }
+  .paper .tools-row [aria-pressed='true'], .paper .tools-row [aria-pressed='true']:hover { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+  .paper h1 { font-size: clamp(42px, 5.6vw, 80px); font-weight: 700; letter-spacing: -0.065em; margin-bottom: 20px; }
+  .paper .contact { display: flex; flex-wrap: wrap; gap: 8px 0; margin-top: 24px; color: var(--soft); }
+  .paper .contact a + a::before { content: '|'; display: inline-block; margin: 0 14px; color: var(--line); }
+  .paper .mono a, .paper a.mono, .paper .list a, .paper h3 a { color: inherit; text-decoration: none; }
+  .paper .mono a:hover, .paper a.mono:hover, .paper .list a:hover { color: var(--act); text-decoration: underline; }
+  .paper .summary { max-width: 62ch; margin: 34px 0 0; padding-top: 0; font-size: 21px; line-height: 1.6; color: var(--soft); }
+  .paper > header { padding-bottom: 32px; border-bottom: 1px solid var(--line); }
+  .paper section { margin-top: 58px; }
+  .paper h2 { padding-bottom: 18px; border-bottom: 1px solid var(--line); font-size: 34px; }
+  .paper article { padding: 28px 0 30px; border-bottom: 1px solid var(--line); }
+  .paper section > article:last-child { border-bottom: 0; }
+  .paper .row { display: flex; justify-content: space-between; align-items: baseline; gap: 4px 28px; }
+  .paper .row > .mono { flex: none; color: var(--soft); }
+  .paper .row .act { color: var(--act); }
+  .paper h3 { font-size: 25px; letter-spacing: -0.035em; }
+  .paper article p.act { margin-top: 8px; }
+  .paper .when { display: grid; gap: 8px; margin: 0; text-align: right; }
+  .paper article ul { margin: 16px 0 0; padding-left: 20px; color: var(--soft); max-width: 92ch; }
+  .paper article li + li { margin-top: 7px; }
+  .paper .tools { margin-top: 14px; font-size: 16px; color: var(--soft); }
+  .paper .tools b { color: var(--ink); font-weight: 600; }
+  .paper dl { margin: 22px 0 0; }
+  .paper dl div { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 2px 24px; padding: 8px 0; }
+  .paper dt { font-weight: 600; }
+  .paper dd { margin: 0; color: var(--soft); }
+  .paper .list { margin: 0; padding: 0; list-style: none; }
+  .paper .list li { display: flex; justify-content: space-between; align-items: baseline; gap: 4px 28px; padding: 15px 0; border-bottom: 1px solid var(--line); }
+  .paper .list .mono { flex: none; color: var(--soft); }
+  @media (max-width: 760px) {
+    .paper .row, .paper .list li { flex-direction: column; }
+    .paper .row > .mono { flex: initial; overflow-wrap: anywhere; text-align: left; }
+    .paper dl div { grid-template-columns: minmax(0, 1fr); }
+    .paper .contact { flex-direction: column; }
+    .paper .contact a + a::before { display: none; }
+  }
+  @media print {
+    @page { size: A4; margin: 10mm 14mm; }
+    :root, :root[data-theme] { color-scheme: light !important; --bg: #fff; --ink: #16151a; --soft: #3c3a42; --line: #d5d3d9; --act: #b0075f; --code: Arial, 'Liberation Sans', sans-serif; }
+    body:has(.paper) { background: none; font-size: 10pt; line-height: 1.32; }
+    .page.paper { padding: 0; margin: 0; width: 100%; max-width: none; font-family: Arial, 'Liberation Sans', sans-serif; }
+    .paper > header { display: block !important; padding-bottom: 7pt; }
+    .paper .tools-row { display: none; }
+    .paper h1 { font-size: 24pt; margin-bottom: 4pt; letter-spacing: -0.045em; }
+    .paper .mono, .paper p.mono { font-size: 9pt; line-height: 1.35; letter-spacing: 0; }
+    .paper .contact { flex-direction: row; margin-top: 5pt; }
+    .paper .contact a + a::before { display: inline-block; margin: 0 7pt; }
+    .paper .summary { max-width: none; margin-top: 7pt; font-size: 10pt; line-height: 1.36; }
+    .paper section { margin-top: 9pt; }
+    .paper h2 { font-size: 12.5pt; font-weight: 700; letter-spacing: -0.02em; padding-bottom: 3pt; break-after: avoid; }
+    .paper article { padding: 5pt 0 0; border: 0; break-inside: avoid; }
+    .paper .row { flex-direction: row; }
+    .paper h3 { flex: none; font-size: 10.5pt; font-weight: 700; letter-spacing: -0.01em; }
+    .paper article { position: relative; }
+    .paper .when { display: flex; gap: 12pt; }
+    .paper .title { display: flex; align-items: baseline; gap: 7pt; }
+    .paper .title p.act { margin: 0; }
+    .paper article ul { margin-top: 2pt; padding-left: 11pt; max-width: none; }
+    .paper article li + li { margin-top: 1pt; }
+    .paper .tools { margin-top: 2pt; font-size: 9.5pt; }
+    .paper dl { margin-top: 4pt; }
+    .paper dl div { grid-template-columns: 92pt 1fr; gap: 0 8pt; padding: 0.8pt 0; }
+    .paper .list { padding-top: 3pt; }
+    .paper .list li { flex-direction: row; padding: 1pt 0; border: 0; }
+  }
+</style>

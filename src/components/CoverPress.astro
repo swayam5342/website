@@ -1,0 +1,13 @@
+---
+import { PATTERNS } from '../press/covers';
+---
+<cover-press class="bench wide">
+  <h3>Press a cover</h3>
+  <p>Pick a pattern, and the title sets every detail. This is how all covers here are made.</p>
+  <canvas role="img" aria-label="Generated cover"></canvas>
+  <label>Title<input type="text" name="title" value="Why the cache lies to you" maxlength="80" /></label>
+  <label>Pattern<select name="pattern">{PATTERNS.map((p) => <option value={p} selected={p === 'folds'}>{p[0].toUpperCase() + p.slice(1)}</option>)}</select></label>
+  <label>Dot size<input type="range" name="size" min="2" max="12" value="4" /></label>
+</cover-press>
+<script>import '../elements/cover';</script>
+<style>canvas { width: 100%; height: 250px; }</style>

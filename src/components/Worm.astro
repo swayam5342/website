@@ -1,0 +1,13 @@
+<worm-game class="game" tabindex="0" aria-label="Worm. The arrow keys turn the worm.">
+  <div class="screen"><canvas></canvas><div class="cover"><p class="note">Spread to every host. Don’t run into yourself.</p><button class="btn main" type="button">Start</button></div></div>
+  <div class="panel">
+    <div><span>Points</span><b data-points>0</b></div><div><span>Hosts</span><b data-hosts>0</b></div><div><span>Firewalls</span><b data-walls>0</b></div><div><span>Best</span><b data-best>0</b></div>
+    <p>Arrow keys, or W, A, S and D. On a phone, swipe the way you want to go.</p>
+    <p class="soft">The network wraps round, so leaving one edge brings you in at the other. Every third host puts up a firewall. Hitting one ends the game.</p>
+  </div>
+</worm-game>
+<script>import '../games/worm';</script>
+<style is:global>
+  worm-game .screen { display: grid; place-items: center; background: var(--wash); }
+  worm-game canvas { width: 100%; aspect-ratio: 4 / 3; max-height: 76vh; object-fit: contain; touch-action: none; }
+</style>

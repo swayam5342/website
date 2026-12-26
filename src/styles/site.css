@@ -1,0 +1,104 @@
+/* Pale cyan, magenta and deep violet on warm paper. Every picture is pressed from the same three inks,
+   lightest first. If you change them, change src/press/png.ts too. */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f4f5f0, #100915);
+  --raise: light-dark(#fff, #1a1021);
+  --ink: light-dark(#17161a, #f2eff4);
+  --soft: light-dark(#65636a, #a9a1b0);
+  --line: light-dark(#cdcec8, #3b2f45);
+  --wash: light-dark(#e9ebe5, #1d1326);
+  --act: light-dark(#c4086c, #ff62b0);
+  --i1: light-dark(#a8dfe2, #a8dfe2);
+  --i2: light-dark(#ff0884, #ff2b95);
+  --i3: light-dark(#22042e, #4a1163);
+  --on-i1: #17061f;
+  --edge-left: url('/covers/edge-left.png');
+  --edge-right: url('/covers/edge-right.png');
+  --night: #17101f;
+  --night-act: #ff62b0;
+  --night-line: #3b2f45;
+  --plain: 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif;
+  --code: 'Red Hat Mono Variable', ui-monospace, monospace;
+}
+/* Important, because a page that frames this one may set its own colour scheme on the root element. */
+:root[data-theme='light'] { color-scheme: light !important; }
+:root[data-theme='dark'] { color-scheme: dark !important; }
+
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+html { scroll-padding-top: 24px; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.5 var(--plain); overflow-x: clip; -webkit-font-smoothing: antialiased; }
+/* Faint printed dots along both edges of the page. */
+@media (min-width: 1000px) {
+  body { background: var(--edge-left) 0 0 repeat-y, var(--edge-right) 100% 0 repeat-y, var(--bg); }
+}
+h1, h2, h3 { font-weight: 400; line-height: 1.08; letter-spacing: -0.05em; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+button, input, select { font: inherit; color: inherit; }
+canvas { display: block; image-rendering: pixelated; }
+/* In another colour scheme, pressed pictures wait until src/elements/schemes.ts has recoloured them. */
+:root[data-scheme] :is(picture, .me) img[src^='/covers/']:not([data-as-is]) { visibility: hidden; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--act); outline-offset: 3px; }
+
+.wrap { padding-inline: clamp(16px, 4vw, 56px); }
+.soft { color: var(--soft); }
+.head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 18px 40px; margin-bottom: 30px; }
+.head h1, .head h2 { font-size: clamp(36px, 3.6vw, 52px); }
+.head p { max-width: 36ch; }
+.page { padding-block: 64px 96px; }
+.page > .head h1 { font-weight: 700; letter-spacing: -0.06em; font-size: clamp(44px, 6vw, 86px); }
+
+.btn {
+  display: inline-flex; align-items: center; min-height: 46px; padding: 0 18px;
+  border: 1px solid var(--ink); border-radius: 0; background: var(--bg);
+  font-weight: 500; text-decoration: none; cursor: pointer;
+}
+.btn:hover, .btn.main { background: var(--ink); color: var(--bg); }
+
+/* Shared by every tool that runs in the page. */
+.bench { display: flex; flex-direction: column; gap: 18px; background: var(--raise); border: 1px solid var(--ink); padding: 24px 26px 26px; font: 17px/1.5 var(--plain); }
+.bench h3 { font-size: 30px; }
+.bench .controls { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: end; }
+.bench label { font-size: 16px; }
+.bench .controls > label { flex: 1 1 150px; }
+.bench output { font-weight: 600; }
+.bench input[type='range'] { display: block; width: 100%; height: 34px; margin: 0; accent-color: var(--act); }
+.bench select, .bench input[type='text'] { display: block; width: 100%; min-height: 46px; margin-top: 4px; padding: 0 10px; border: 1px solid var(--ink); border-radius: 0; background: var(--bg); }
+.bench .figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px 24px; border-top: 1px solid var(--line); padding-top: 14px; }
+.bench .figures b { display: block; font-size: 40px; font-weight: 500; letter-spacing: -0.05em; line-height: 1.1; }
+@media (max-width: 760px) {
+  .bench { padding: 18px; }
+  .bench .figures b { font-size: 31px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* Filter buttons, used on the home, writing and demos pages. */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips > * { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); background: var(--bg); text-decoration: none; cursor: pointer; }
+.chips > *:hover { border-color: var(--ink); }
+.chips > [aria-pressed='true'], .chips > [aria-current] { background: var(--act); border-color: var(--act); color: var(--bg); }
+
+/* The count beside a page title. */
+.number { display: inline-block; vertical-align: super; margin-left: 0.1em; padding: 0.12em 0.4em 0.16em; border: 1px solid var(--act); color: var(--act); font-size: 0.32em; letter-spacing: -0.02em; line-height: 1; }
+
+/* Small typewriter labels, and the numbered tag that opens each section of the home page. */
+.mono { font: 14px/1.4 var(--code); }
+.tag { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; font: 14px/1.4 var(--code); }
+.tag b { padding: 2px 8px; border: 1px solid var(--act); color: var(--act); font-weight: 400; }
+.act { color: var(--act); }
+/* A link with an arrow that moves the way it points. */
+.go { display: inline-flex; align-items: center; gap: 16px; padding: 10px 0; font-weight: 600; text-decoration: none; }
+.arrow { flex: none; width: 1.15em; height: 1.15em; fill: none; stroke: var(--act); stroke-width: 1.6; transition: transform 0.2s; }
+a:hover > .arrow, button:hover > .arrow, summary:hover > .arrow { transform: translate(3px, -3px); }
+a:hover > .arrow.right { transform: translateX(4px); }
+a:hover > .arrow.down { transform: translateY(4px); }
+
+/* The dark title band on the writing page. */
+.band { padding: 60px 0 58px; color: #f2eff4; background: linear-gradient(#ffffff09 1px, transparent 1px) 0 0 / 100% 24px, linear-gradient(90deg, #ffffff09 1px, transparent 1px) 0 0 / 24px 100%, var(--night); }
+.band h1 { margin: 22px 0 24px; font-size: clamp(56px, 7.4vw, 106px); font-weight: 700; letter-spacing: -0.065em; line-height: 1; }
+.band p:last-child { font-size: 18px; color: #bdb5c4; }
+.band .mono span { color: var(--night-act); }

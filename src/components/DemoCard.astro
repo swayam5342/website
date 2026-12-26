@@ -1,0 +1,19 @@
+---
+import Cover from './Cover.astro';
+interface Props { href: string; cover: string; title: string; text: string; foot: string; kind?: string }
+const { href, cover, title, text, foot, kind } = Astro.props;
+---
+<a href={href} data-kind={kind}>
+  <Cover of={cover} />
+  <h3>{title}</h3>
+  <p>{text}</p>
+  <span>{foot}</span>
+</a>
+<style>
+  a { display: flex; flex-direction: column; background: var(--bg); border: 1px solid var(--ink); text-decoration: none; }
+  a :global(picture) { height: 170px; }
+  a:hover h3 { text-decoration: underline; text-decoration-color: var(--i2); text-decoration-thickness: 3px; }
+  h3 { font-size: 28px; padding: 20px 22px 8px; }
+  p { padding: 0 22px 18px; flex: 1; }
+  span { padding: 12px 22px; border-top: 1px solid var(--line); font-size: 16px; color: var(--soft); }
+</style>

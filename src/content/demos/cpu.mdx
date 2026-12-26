@@ -1,0 +1,70 @@
+---
+title: A 6502 computer in your browser
+opening: Write 6502 assembly, press Run and watch it execute on an emulator written from scratch in C++.
+order: 1
+kind: Machines
+pattern: grid
+madeWith: [C++, WebAssembly, TypeScript]
+code: https://github.com/swayam5342/6502
+---
+
+<Machine />
+
+## Writing a program
+
+The assembler is TypeScript running in this page, and nothing leaves your browser. Numbers can be written as `$FF`, `%1010`, `42` or `'A'`, and expressions can use `+ - * / & | ^ << >>`. Put `<` or `>` before a label for its low or high byte.
+
+```asm
+; comment
+ORG $0600        ; where code goes (default $0200)
+LIMIT = 10       ; constant
+loop:  LDA #LIMIT
+       STA $10,X
+       BNE loop
+.byte 1, "hi", 0
+.word $1234
+.fill 4, $FF
+```
+
+Execution stops when an instruction jumps to itself, as in `JMP *`.
+
+## Talking to the devices
+
+The console, keyboard and timer are ordinary memory addresses:
+
+| Address | What it does |
+|---|---|
+| `$FF00` | Write a byte to show it in the console |
+| `$FF01` | Bit 0 is set when a key is waiting |
+| `$FF02` | Read the next key, or 0 if there is none |
+| `$FF10` and `$FF11` | Timer reload value, low byte then high |
+| `$FF12` | Timer control: bit 0 enables it, bit 1 repeats it |
+| `$FF13` | Timer status. Any write acknowledges the interrupt |
+
+The interrupt vector lives at `$FFFE`. Put `.word handler` there under an `ORG $FFFE`, as the timer example does.
+
+## Drawing on the screen
+
+The 6502 never had a screen of its own. Computers built around it, such as the Apple II and the BBC Micro, set aside part of the memory for the picture, and programs drew by storing bytes there. This one works the same way.
+
+The screen is 256 by 256 pixels and takes up 16 KB, from `$4000` to `$7FFF`. Each byte holds four pixels, leftmost in the top two bits, and each row is 64 bytes. The pixel at X, Y is in the byte at `$4000 + Y * 64 + X / 4`.
+
+| Bits | Colour |
+|---|---|
+| `%00` | Paper |
+| `%01` | Light ink |
+| `%10` | Middle ink |
+| `%11` | Dark ink |
+
+This turns the first four pixels into one of each:
+
+```asm
+LDA #%00011011
+STA $4000
+```
+
+It is still ordinary memory, so a program can read it back, and one that doesn't draw can keep data there. The Screen programs in the menu show how: Triangle and Draw have a `PLOT` routine you can copy, and Snake is a whole game that draws in 8 by 8 tiles.
+
+## How accurate it is
+
+The emulator counts cycles and passes Klaus Dormann's functional test, a long-standing test program for 6502 processors. The screen is an addition of this page: it only reads memory, so it costs the program no cycles. The picture is redrawn when your own display is, and doesn't copy the video timing of any one computer.

@@ -1,0 +1,15 @@
+<parity-game class="game" aria-label="Parity. Flip bits until every one is 0.">
+  <div class="screen"><div class="bits"></div><div class="cover"><p class="note">Turn every bit to 0. The neighbours flip too.</p><button class="btn main" type="button" data-start>Start</button></div></div>
+  <div class="panel">
+    <div><span>Boards cleared</span><b data-points>0</b></div><div><span>Flips left</span><b data-flips>0</b></div><div><span>Mistakes</span><b data-lives>0 of 3</b></div><div><span>Best</span><b data-best>0</b></div>
+    <p class="say" role="status">Turn every bit to 0.</p>
+    <p class="soft">Flipping a bit also flips the ones above, below and beside it. Flipping the same bit twice changes nothing. Run out of flips three times and the game ends.</p>
+  </div>
+</parity-game>
+<script>import '../games/parity';</script>
+<style is:global>
+  parity-game .screen { display: grid; place-items: center; padding: 26px; background: var(--wash); }
+  .bits { display: grid; grid-template-columns: repeat(var(--side, 3), 1fr); gap: 8px; width: min(100%, 460px); }
+  .bits button { aspect-ratio: 1; padding: 0; border: 1px solid var(--ink); border-radius: 0; background: var(--bg); color: var(--soft); font: 500 30px var(--code); cursor: pointer; touch-action: manipulation; }
+  .bits .on { background: var(--i2); color: #17061f; }
+</style>
