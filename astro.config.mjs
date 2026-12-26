@@ -12,9 +12,10 @@ export default defineConfig({
   // It isn't applied in `npm run dev`, so try anything new with `npm run build` and `npm run preview`.
   security: {
     csp: {
-      directives: ["default-src 'self'", "img-src 'self' data: blob:", "font-src 'self' data:", "object-src 'none'", "base-uri 'self'", "form-action 'self'"],
+      directives: ["default-src 'self'", "img-src 'self' data: blob:", "font-src 'self' data:", "connect-src 'self' https://cloudflareinsights.com", "object-src 'none'", "base-uri 'self'", "form-action 'self'"],
       scriptDirective: {
-        resources: ["'self'", "'wasm-unsafe-eval'"], // the 6502 and regex demos are WebAssembly
+        // The 6502 and regex demos are WebAssembly. Cloudflare adds its visitor-counting script to the live site.
+        resources: ["'self'", "'wasm-unsafe-eval'", 'https://static.cloudflareinsights.com'],
         hashes: [`sha256-${createHash('sha256').update(FIRST).digest('base64')}`],
       },
       styleDirective: { resources: ["'self'", "'unsafe-inline'"] }, // code colours and maths are inline styles
