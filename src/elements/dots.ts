@@ -2,7 +2,7 @@ import { toDots, type Method } from '../logic/dots';
 import { live, putInks, redrawWith } from '../press/paint';
 import { noise, sequence } from '../press/tone';
 
-const NAMES = [[], ['violet'], ['cyan', 'violet'], ['cyan', 'magenta', 'violet']];
+const NAMES = [[], ['the dark ink'], ['the light ink', 'the dark ink'], ['the light ink', 'the middle ink', 'the dark ink']];
 
 /** How dark each picture is at a point, from 0 to 1. `u` runs along the width in units of the height. */
 const PICTURES: Record<string, (u: number, v: number, wide: number) => number> = {
@@ -52,7 +52,7 @@ class DotBench extends HTMLElement {
     const tones = new Float32Array(w * h);
     for (let y = 0, i = 0; y < h; y++) for (let x = 0; x < w; x++, i++) tones[i] = picture((x + 0.5) / h, (y + 0.5) / h, w / h) * inks;
     this.last = { w, h, dot, inks, method, tones, ...toDots(tones, w, h, inks, method, sequence(11)) };
-    // Ink numbers count from the lightest one in use; the darkest is always violet.
+    // Ink numbers count from the lightest one in use; the darkest is always the dark one.
     const shift = inks === 1 ? [0, 3] : inks === 2 ? [0, 1, 3] : [0, 1, 2, 3];
     putInks(this.canvas, this.last.out.map((n) => shift[n]), w, h);
     this.explain();

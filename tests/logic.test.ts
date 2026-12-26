@@ -11,7 +11,7 @@ import { DRILL_Y, Drill } from '../src/logic/drill.ts';
 import { readFileSync } from 'node:fs';
 import { assemble } from '../src/demos/cpu/assembler.ts';
 import { SCREEN, SCREEN_BYTES, SIDE, toPixels } from '../src/demos/cpu/screen.ts';
-import { SCHEMES } from '../src/schemes.ts';
+import { BASE, SCHEMES } from '../src/schemes.ts';
 import { network, routeLeft } from '../src/logic/network.ts';
 import { board, flip } from '../src/logic/parity.ts';
 import { ACROSS, DOWN, Worm } from '../src/logic/worm.ts';
@@ -140,7 +140,9 @@ test('colour schemes: links and labels are easy to read', () => {
   const light = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)).reduce((a, v, i) => a + v * [0.2126, 0.7152, 0.0722][i], 0);
   const contrast = (a: string, b: string) => { const [x, y] = [light(a), light(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
   assert.equal(new Set(SCHEMES.map((s) => s.id)).size, SCHEMES.length);
-  for (const s of SCHEMES) for (const mode of [0, 1])
+  const css = readFileSync(new URL('../src/styles/site.css', import.meta.url), 'utf8'), pair = (p: string[]) => `light-dark(${p.join(', ')})`;
+  for (const line of [`--bg: ${pair(BASE.paper)}`, `--act: ${pair(BASE.act)}`, `--i1: ${BASE.i1}`, `--i2: ${pair(BASE.i2)}`, `--i3: ${pair(BASE.i3)}`]) assert.ok(css.includes(`${line};`), `site.css should say ${line}`);
+  for (const s of [BASE, ...SCHEMES]) for (const mode of [0, 1])
     for (const [a, b] of [[s.act[mode], s.paper[mode]], ['#17061f', s.i1], ['#17061f', s.i2[mode]], ['#e6f7f8', s.i3[mode]]])
       assert.ok(contrast(a, b) >= 4.5, `${s.id}: ${a} on ${b}`);
 });

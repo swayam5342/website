@@ -95,7 +95,7 @@ async function photograph(id, mode) {
     })()` });
     if (exceptionDetails) throw new Error(exceptionDetails.exception?.description ?? exceptionDetails.text);
     const { data } = await page('Page.captureScreenshot', { clip: result.value, captureBeyondViewport: true });
-    const paper = mode === 'dark' ? '#100915' : '#f4f5f0';
+    const paper = mode === 'dark' ? '#080c16' : '#f3f5f8';
     await sharp(Buffer.from(data, 'base64')).resize(800, 450, { fit: 'contain', background: paper }).webp({ quality: 82 }).toFile(`public/play/${id}-${mode}.webp`);
   } catch (e) { failed++; console.error(`${id}, ${mode}: ${e.message}`); }
   await ask('Target.closeTarget', { targetId });

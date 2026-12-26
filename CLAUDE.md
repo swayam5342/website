@@ -20,6 +20,7 @@ Astro 7, MDX and TypeScript, built to static files. `README.md` says where every
 - Pages use the full width. Articles have a wide reading column.
 - Tributary is second in both the projects and the résumé.
 - Projects has no filter bar. Clicking a label on a project card (Go, for example) filters the list. The home page cards link to `/projects/#show=<label>`.
+- Cobalt is the default colour scheme: `BASE` in `src/schemes.ts`, with the same values in `src/styles/site.css`. The first design's pink is the Magenta scheme.
 - Colour schemes live inside the light/dark menu in the header (`src/schemes.ts`). Every scheme needs light and dark colours, and a test checks their contrast. `data-theme` holds light or dark and `data-scheme` the scheme.
 - Only `.colours [data-pick]` buttons change the scheme. Other pages use `data-pick` for their own filters.
 - The hero shader samples `public/media/ink.webp` and prints dots about one CSS pixel wide.
@@ -31,7 +32,7 @@ Astro 7, MDX and TypeScript, built to static files. `README.md` says where every
 
 - Hot Path, Tunnel and Fragment share `src/games/stage.ts` (loop, keys, touch, dot size, scores) and `src/components/BigGame.astro` (frame and score line).
 - Every game has a full screen button from `src/elements/full.ts`, also on the F key. Phones without the Fullscreen API get the `.filled` class instead.
-- Card pictures are in `public/play/`, a light and a dark one each, made by `npm run pictures`. They keep the original colours in every scheme.
+- Card pictures are in `public/play/`, a light and a dark one each, made by `npm run pictures`. They stay cobalt in every scheme.
 - Don't name a component `Fragment`: Astro uses that name for `<>`.
 
 ## 6502 demo

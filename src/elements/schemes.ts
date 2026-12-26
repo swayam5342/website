@@ -1,10 +1,10 @@
-import { SCHEMES, type Scheme } from '../schemes';
+import { BASE, SCHEMES, type Scheme } from '../schemes';
 
 /** The colour picker in the header. CSS recolours the page; this also recolours pictures pressed at build time. */
 const root = document.documentElement, picks = document.querySelectorAll<HTMLElement>('.colours [data-pick]');
 const rgb = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
 /** The colours src/press/png.ts prints with, light then dark, each followed by the paper. */
-const PRESSED = [['#a8dfe2', '#ff0884', '#22042e', '#f4f5f0'], ['#a8dfe2', '#ff2b95', '#4a1163', '#f4f5f0']].map((c) => c.map(rgb));
+const PRESSED = [0, 1].map((mode) => [BASE.i1, BASE.i2[mode], BASE.i3[mode], BASE.paper[0]].map(rgb));
 const current = () => SCHEMES.find((s) => s.id === root.dataset.scheme);
 
 async function recolour(url: string, s: Scheme): Promise<string> {

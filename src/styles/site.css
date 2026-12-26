@@ -1,23 +1,23 @@
-/* Pale cyan, magenta and deep violet on warm paper. Every picture is pressed from the same three inks,
-   lightest first. If you change them, change src/press/png.ts too. */
+/* Cobalt: pale blue, blue and navy on cool paper. Every picture is pressed from the same three inks,
+   lightest first. If you change them, change BASE in src/schemes.ts too; a test compares the two. */
 :root {
   color-scheme: light dark;
-  --bg: light-dark(#f4f5f0, #100915);
-  --raise: light-dark(#fff, #1a1021);
-  --ink: light-dark(#17161a, #f2eff4);
-  --soft: light-dark(#65636a, #a9a1b0);
-  --line: light-dark(#cdcec8, #3b2f45);
-  --wash: light-dark(#e9ebe5, #1d1326);
-  --act: light-dark(#c4086c, #ff62b0);
-  --i1: light-dark(#a8dfe2, #a8dfe2);
-  --i2: light-dark(#ff0884, #ff2b95);
-  --i3: light-dark(#22042e, #4a1163);
+  --bg: light-dark(#f3f5f8, #080c16);
+  --raise: light-dark(#fff, #161a23);
+  --ink: light-dark(#15141e, #f3f1ef);
+  --soft: light-dark(#606168, #a3a3a5);
+  --line: light-dark(#c7c8cc, #373a41);
+  --wash: light-dark(#e3e5e9, #181c25);
+  --act: light-dark(#1d4fd8, #86aaff);
+  --i1: #a9dcf5;
+  --i2: light-dark(#4a80ff, #5588ff);
+  --i3: light-dark(#070b33, #1a2a78);
   --on-i1: #17061f;
   --edge-left: url('/covers/edge-left.png');
   --edge-right: url('/covers/edge-right.png');
-  --night: #17101f;
-  --night-act: #ff62b0;
-  --night-line: #3b2f45;
+  --night: #11151f;
+  --night-act: #86aaff;
+  --night-line: #373a41;
   --plain: 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif;
   --code: 'Red Hat Mono Variable', ui-monospace, monospace;
 }

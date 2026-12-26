@@ -5,7 +5,7 @@ const { heading = 'Rows or columns' } = Astro.props;
 <walk-bench class="bench wide">
   <h3>{heading}</h3>
   <div class="two">
-    <canvas role="img" aria-label="A grid of 256 numbers. Cyan were already in the cache, violet had to be fetched."></canvas>
+    <canvas role="img" aria-label="A grid of 256 numbers. Pale ones were already in the cache, dark ones had to be fetched."></canvas>
     <div class="side">
       <label>Read the grid<select name="way"><option value="rows">Row by row</option><option value="columns" selected>Column by column</option></select></label>
       <label>The cache holds <output name="linesOut">8 lines</output><input type="range" name="lines" min="2" max="32" step="2" value="8" /></label>

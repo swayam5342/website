@@ -2,9 +2,9 @@ import type { APIRoute } from 'astro';
 import { GAMES } from '../../games';
 import { allDemos, allWriting } from '../../pieces';
 import { cover, type Pattern } from '../../press/covers';
-import { pressPng, type RGB } from '../../press/png';
+import { pressPng, rgb, type RGB } from '../../press/png';
 import { noise, type Tone } from '../../press/tone';
-import { SCHEMES } from '../../schemes';
+import { BASE, SCHEMES } from '../../schemes';
 import { subject } from '../../site';
 
 type Job = { tone: Tone; size: [wide: number, high: number, dot: number]; inks: 'light' | 'dark' | RGB[]; paper?: boolean; strength?: number; only?: number };
@@ -14,7 +14,6 @@ const strata: Tone = (x, y, _w, h) => {
   return 0.2 + (y / h) * 2.6 + Math.sin((y / h + a) * 30) * 0.5 + (a - 0.5) * 2;
 };
 
-const rgb = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)) as RGB;
 const edge: Tone = (x, y, w, h) => Math.max(0, 1 - x / w) ** 1.6 * (0.62 + 0.38 * Math.sin((y / h) * Math.PI * 2)) ;
 
 export async function getStaticPaths() {
@@ -48,6 +47,6 @@ export async function getStaticPaths() {
 }
 
 export const GET: APIRoute<Job> = async ({ props }) => {
-  const png = await pressPng(props.tone, ...props.size, props.inks, props.paper ? [244, 245, 240] : undefined, props.strength, props.only);
+  const png = await pressPng(props.tone, ...props.size, props.inks, props.paper ? rgb(BASE.paper[0]) : undefined, props.strength, props.only);
   return new Response(new Uint8Array(png), { headers: { 'Content-Type': 'image/png' } });
 };

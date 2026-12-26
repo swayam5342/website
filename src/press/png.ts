@@ -1,11 +1,12 @@
 import sharp from 'sharp';
+import { BASE } from '../schemes.ts';
 import { inkAt, type Tone } from './tone.ts';
 
 export type RGB = [number, number, number];
-/** Keep these in step with --i1, --i2 and --i3 in src/styles/site.css. */
-export const INKS: Record<'light' | 'dark', RGB[]> = {
-  light: [[168, 223, 226], [255, 8, 132], [34, 4, 46]],
-  dark: [[168, 223, 226], [255, 43, 149], [74, 17, 99]],
+export const rgb = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)) as RGB;
+const INKS: Record<'light' | 'dark', RGB[]> = {
+  light: [BASE.i1, BASE.i2[0], BASE.i3[0]].map(rgb),
+  dark: [BASE.i1, BASE.i2[1], BASE.i3[1]].map(rgb),
 };
 
 /** Presses a tone into a PNG, `dot` pixels per dot. Paper is left transparent unless `paper` is given. */

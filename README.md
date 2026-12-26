@@ -19,7 +19,7 @@ npm run build    # type-checks, then writes the site to dist/
 - `src/site.ts`: add your email if you want it shown. It is left off for now.
 - `src/pages/about.astro`: the text is a draft. Put it in your own words.
 - `src/assets/profile.jpeg`: your photo. The build makes the dotted and colour versions from it. If you change it, adjust the crop in `src/pages/covers/portrait.png.ts` and `portrait-colour.jpg.ts`.
-- `src/schemes.ts`: the extra colour schemes in the header. The original colours are in `src/styles/site.css` and `src/press/png.ts`.
+- `src/schemes.ts`: the site's colours (`BASE`, cobalt) and the extra colour schemes in the header. If you change `BASE`, change `src/styles/site.css` to match and run `npm run pictures`.
 - `src/resume.ts`: check the grades, dates and project list. Lines marked `cv` or under `more` show only in the CV. The two downloads on the page are `public/swayam-prakash-yadav-cyber.pdf` and `public/swayam-prakash-yadav-sde.pdf`; replace those files to update them. `npm run pdf` prints the page itself to two other PDF files, which nothing links to. It uses the Chrome on your computer.
 - Old links such as `/blog/plugit/` are now `/writing/plugit/`. Add redirects at your host if the old address moves here.
 

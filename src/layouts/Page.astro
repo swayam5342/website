@@ -2,10 +2,10 @@
 import '@fontsource-variable/red-hat-mono/wght.css';
 import '../styles/site.css';
 import { SITE } from '../site';
-import { SCHEMES } from '../schemes';
+import { BASE, SCHEMES } from '../schemes';
 import { FIRST } from '../first.js';
 
-const colours = [{ id: '', name: 'Original', i1: '#a8dfe2', i2: ['#ff0884'], i3: ['#22042e'] }, ...SCHEMES];
+const colours = [BASE, ...SCHEMES];
 
 interface Props { title?: string; description?: string; picture?: string }
 const { title, description = SITE.description, picture = '/covers/site-link.png' } = Astro.props;
