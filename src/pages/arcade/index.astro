@@ -5,24 +5,13 @@ import { GAMES } from '../../games';
 ---
 <Page title="Arcade" description={`Small games that run in the browser: ${GAMES.map((g) => g.title).join(', ')}.`}>
   <div class="wrap page">
-    <div class="head"><h1>Arcade <span class="number">{GAMES.length}</span></h1><p>Small games that run in the page, on a keyboard or a phone.</p></div>
+    <div class="top"><div><h1>Arcade <span class="number">{GAMES.length}</span></h1><p>Small games that run in the page, on a keyboard or a phone.</p></div><joy-stick><canvas aria-hidden="true"></canvas></joy-stick></div>
     <div class="cards">{GAMES.map((g) => <DemoCard href={`/arcade/${g.id}/`} cover={g.id} title={g.title} text={g.what} foot={g.play} />)}</div>
-    <section><h2>Your best scores</h2><best-scores><dl>{GAMES.map((g) => <div><dt>{g.title}</dt><dd data-game={g.id} data-unit={g.unit}>Not played yet</dd></div>)}</dl></best-scores><p class="soft">Kept in this browser only.</p></section>
   </div>
 </Page>
 <script>
-  import { best } from '../../elements/score';
-  customElements.define('best-scores', class extends HTMLElement {
-    connectedCallback() {
-      this.querySelectorAll<HTMLElement>('[data-game]').forEach((d) => { const b = best(d.dataset.game!); if (b) d.textContent = `${b} ${d.dataset.unit}`; });
-    }
-  });
+  import '../../elements/joystick';
 </script>
 <style>
   .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 28px; }
-  section { margin-top: 64px; }
-  h2 { font-size: 40px; margin-bottom: 20px; }
-  dl { margin: 0 0 14px; border-top: 1px solid var(--ink); }
-  dl div { display: flex; justify-content: space-between; gap: 20px; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 22px; letter-spacing: -0.02em; }
-  dd { margin: 0; font-weight: 600; }
 </style>

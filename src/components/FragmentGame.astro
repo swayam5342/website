@@ -1,0 +1,8 @@
+---
+import BigGame from './BigGame.astro';
+---
+<BigGame tag="fragment-game" id="fragment" label="Fragment. The arrow keys turn and push the ship, and Space fires." note="Break every packet before one breaks you." stats={[['points', 'Points'], ['lives', 'Lives'], ['wave', 'Wave']]}>
+  <p>Left and right arrows turn, the up arrow pushes, and Space fires. W, A and D work too. With a finger or the mouse, hold where you want to aim: the ship turns, fires and flies there.</p>
+  <p class="soft">Big packets split in two, twice. Small ones are worth the most. The edges wrap round.</p>
+</BigGame>
+<script>import '../games/fragment';</script>

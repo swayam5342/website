@@ -1,0 +1,27 @@
+---
+/** The frame for a game that fills its screen, with its numbers in the corner. The game itself is a class in src/games built on Stage. */
+interface Props { tag: string; id: string; label: string; note: string; stats: [name: string, label: string][] }
+const { tag, id, label, note, stats } = Astro.props;
+const Tag = tag as 'div';
+---
+<Tag class="game big" data-game={id} tabindex="0" aria-label={label}>
+  <div class="screen">
+    <canvas></canvas>
+    <dl>{[...stats, ['best', 'Best']].map(([name, text]) => <div><dt>{text}</dt><dd {...{ [`data-${name}`]: '' }}>0</dd></div>)}</dl>
+    <div class="cover"><p class="note">{note}</p><button class="btn main" type="button">Start</button></div>
+  </div>
+  <div class="help"><slot /></div>
+</Tag>
+<style is:global>
+  .game.big { display: block; }
+  .big .screen { height: min(78vh, 900px); min-height: 440px; border-right: 0; }
+  .big canvas { width: 100%; height: 100%; touch-action: none; }
+  .big dl { position: absolute; inset: 14px 74px auto 14px; display: flex; flex-wrap: wrap; gap: 6px; margin: 0; pointer-events: none; }
+  .big dl div { display: flex; align-items: baseline; gap: 10px; padding: 5px 12px; background: var(--bg); border: 1px solid var(--ink); }
+  .big dt { font-size: 14px; color: var(--soft); }
+  .big dd { margin: 0; font: 600 18px var(--code); font-variant-numeric: tabular-nums; }
+  .big .cover { background: none; }
+  .big .note { padding: 16px 22px; background: var(--bg); border: 1px solid var(--ink); }
+  .big .help { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 8px 40px; padding: 18px 24px; border-top: 1px solid var(--ink); }
+  @media (max-width: 600px) { .big dt { font-size: 13px; } .big dd { font-size: 15px; } .big dl div { padding: 4px 8px; gap: 7px; } }
+</style>

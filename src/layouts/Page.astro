@@ -3,6 +3,7 @@ import '@fontsource-variable/red-hat-mono/wght.css';
 import '../styles/site.css';
 import { SITE } from '../site';
 import { SCHEMES } from '../schemes';
+import { FIRST } from '../first.js';
 
 const colours = [{ id: '', name: 'Original', i1: '#a8dfe2', i2: ['#ff0884'], i3: ['#22042e'] }, ...SCHEMES];
 
@@ -37,7 +38,7 @@ const on = (href: string) => ((href === '/' ? Astro.url.pathname === '/' : Astro
     <meta property="og:image" content={new URL(picture, Astro.site)} />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="stylesheet" href="/schemes.css" />
-    <script is:inline>try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; const s = localStorage.getItem('scheme'); if (s) document.documentElement.dataset.scheme = s; } catch {}</script>
+    <script is:inline set:html={FIRST}></script>
   </head>
   <body>
     <a class="skip" href="#content">Skip to content</a>

@@ -51,7 +51,7 @@ function show() {
   const s = current();
   if (!s) delete root.dataset.scheme;
   picks.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.pick === (s?.id ?? ''))));
-  const changed = [...document.querySelectorAll<HTMLElement>('picture img, .me img, link[rel=icon]')].filter((el) => s || el.dataset.pressed);
+  const changed = [...document.querySelectorAll<HTMLElement>('picture img:not([data-as-is]), .me img, link[rel=icon]')].filter((el) => s || el.dataset.pressed);
   for (const el of changed) {
     if (el instanceof HTMLLinkElement) { void dress(el); continue; }
     near.unobserve(el);

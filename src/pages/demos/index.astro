@@ -23,10 +23,5 @@ const demos = await allDemos(), kinds = [...new Set(demos.map((d) => d.data.kind
   }));
 </script>
 <style>
-  .top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); align-items: end; gap: 20px 40px; margin: -20px 0 28px; }
-  h1 { font-size: clamp(52px, 8vw, 118px); font-weight: 700; letter-spacing: -0.06em; }
-  .top p { font-size: 21px; max-width: 32ch; margin: 18px 0 14px; }
-  cut-gem, cut-gem canvas { display: block; width: 100%; height: 340px; }
   .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 28px; margin-top: 28px; }
-  @media (max-width: 760px) { .top { grid-template-columns: minmax(0, 1fr); } cut-gem, cut-gem canvas { height: 230px; } }
 </style>

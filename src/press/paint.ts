@@ -18,7 +18,10 @@ export function readInks(): RGB[] {
 export function putInks(canvas: HTMLCanvasElement, inks: ArrayLike<number>, w: number, h: number, palette = readInks()) {
   if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
   const g = canvas.getContext('2d')!, image = g.createImageData(w, h);
-  for (let i = 0; i < w * h; i++) if (inks[i]) image.data.set([...palette[inks[i] - 1], 255], i * 4);
+  // Whole pixels at a time, so a full screen of them keeps up. Filled through bytes, so the byte order is always right.
+  const colours = new Uint32Array(4), pixels = new Uint32Array(image.data.buffer);
+  palette.forEach((ink, i) => new Uint8Array(colours.buffer).set([...ink, 255], (i + 1) * 4));
+  for (let i = 0; i < w * h; i++) pixels[i] = colours[inks[i]];
   g.putImageData(image, 0, 0);
 }
 

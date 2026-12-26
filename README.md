@@ -58,6 +58,7 @@ topics: ["dhcp", "networking"]
 - `src/content/demos/` holds the page for each demo. `src/components/` has its markup, and `src/elements/` or `src/demos/` its code.
 - The 6502, regex and Grain code comes from your own repos: `6502`, `thompson` and `grain`.
 - `src/games.ts` lists the games. Their rules are in `src/logic/`, without any drawing code, so they can be tested. Best scores stay in the player's browser.
+- `npm run pictures` plays each demo and game in the Chrome on your computer and saves the pictures for their cards in `public/play/`. Add ids to redo only some: `npm run pictures -- worm parity`. Start the site with `npm run dev` first. A card with no picture shows a printed pattern.
 
 ## Not included
 

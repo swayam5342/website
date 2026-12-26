@@ -1,17 +1,26 @@
 ---
+import { existsSync } from 'node:fs';
 import Cover from './Cover.astro';
 interface Props { href: string; cover: string; title: string; text: string; foot: string; kind?: string }
 const { href, cover, title, text, foot, kind } = Astro.props;
+/** Taken by `npm run pictures`. A game or demo without one gets its cover pattern. */
+const shot = (inks: string) => `/play/${cover}-${inks}.webp`, taken = existsSync(`public${shot('light')}`) && existsSync(`public${shot('dark')}`);
 ---
 <a href={href} data-kind={kind}>
-  <Cover of={cover} />
+  {taken ? (
+    <picture>
+      <source data-dark srcset={shot('dark')} media="(prefers-color-scheme: dark)" />
+      <img src={shot('light')} width="800" height="450" alt="" loading="lazy" decoding="async" data-as-is />
+    </picture>
+  ) : <Cover of={cover} />}
   <h3>{title}</h3>
   <p>{text}</p>
   <span>{foot}</span>
 </a>
 <style>
   a { display: flex; flex-direction: column; background: var(--bg); border: 1px solid var(--ink); text-decoration: none; }
-  a :global(picture) { height: 170px; }
+  a :global(picture) { display: block; aspect-ratio: 16 / 9; overflow: hidden; border-bottom: 1px solid var(--ink); }
+  img { display: block; width: 100%; height: 100%; object-fit: cover; }
   a:hover h3 { text-decoration: underline; text-decoration-color: var(--i2); text-decoration-thickness: 3px; }
   h3 { font-size: 28px; padding: 20px 22px 8px; }
   p { padding: 0 22px 18px; flex: 1; }

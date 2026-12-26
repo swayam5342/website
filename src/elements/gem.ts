@@ -1,4 +1,5 @@
 import { press } from '../press/paint';
+import { whileSeen } from './later';
 
 type V = [number, number, number];
 const G = (1 + Math.sqrt(5)) / 2;
@@ -8,9 +9,8 @@ const FACES = [[0, 11, 5], [0, 5, 1], [0, 1, 7], [0, 7, 10], [0, 10, 11], [1, 5,
 /** A turning twenty-sided stone, shaded with the same three inks as everything else. */
 class CutGem extends HTMLElement {
   connectedCallback() {
-    const canvas = this.querySelector('canvas')!, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let seen = false, frame = 0, last = 0;
-    const draw = (time: number) => {
+    const canvas = this.querySelector('canvas')!;
+    whileSeen(this, (time) => {
       const a = time / 2600, b = time / 4100, [sa, ca, sb, cb] = [Math.sin(a), Math.cos(a), Math.sin(b), Math.cos(b)];
       const turned = POINTS.map(([x, y, z]): V => { const X = x * ca + z * sa, Z = z * ca - x * sa; return [X, y * cb - Z * sb, y * sb + Z * cb]; });
       const faces = FACES.map((f) => {
@@ -29,17 +29,7 @@ class CutGem extends HTMLElement {
         }
         return 0;
       });
-    };
-    const tick = (now: number) => {
-      if (!seen) { frame = 0; return; }
-      if (now - last > 45) { last = now; draw(now); }
-      frame = requestAnimationFrame(tick);
-    };
-    new IntersectionObserver(([e]) => {
-      seen = e.isIntersecting;
-      if (seen && still) draw(900);
-      else if (seen && !frame) frame = requestAnimationFrame(tick);
-    }).observe(this);
+    });
   }
 }
 customElements.define('cut-gem', CutGem);

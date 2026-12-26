@@ -97,6 +97,12 @@ a:hover > .arrow, button:hover > .arrow, summary:hover > .arrow { transform: tra
 a:hover > .arrow.right { transform: translateX(4px); }
 a:hover > .arrow.down { transform: translateY(4px); }
 
+/* The title and moving picture at the top of Demos and Arcade. */
+.page > .top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); align-items: end; gap: 20px 40px; margin: -20px 0 28px; }
+.top h1 { font-size: clamp(52px, 8vw, 118px); font-weight: 700; letter-spacing: -0.06em; }
+.top p { font-size: 21px; max-width: 32ch; margin: 18px 0 14px; }
+.top canvas { display: block; width: 100%; height: 340px; }
+@media (max-width: 760px) { .page > .top { grid-template-columns: minmax(0, 1fr); } .top canvas { height: 230px; } }
 /* The dark title band on the writing page. */
 .band { padding: 60px 0 58px; color: #f2eff4; background: linear-gradient(#ffffff09 1px, transparent 1px) 0 0 / 100% 24px, linear-gradient(90deg, #ffffff09 1px, transparent 1px) 0 0 / 24px 100%, var(--night); }
 .band h1 { margin: 22px 0 24px; font-size: clamp(56px, 7.4vw, 106px); font-weight: 700; letter-spacing: -0.065em; line-height: 1; }

@@ -1,0 +1,8 @@
+---
+import BigGame from './BigGame.astro';
+---
+<BigGame tag="drive-game" id="hot-path" label="Hot Path. The left and right arrow keys steer." note="Beat the clock. Every stage buys you more time." stats={[['points', 'Points'], ['time', 'Time'], ['speed', 'Speed'], ['stage', 'Stage']]}>
+  <p>Left and right arrows, or A and D, to steer. The car speeds up by itself; the down arrow, S or Space brakes. On a phone, hold a side of the screen.</p>
+  <p class="soft">A crash or the grass costs you speed. Each car you pass is worth 25 points.</p>
+</BigGame>
+<script>import '../games/drive';</script>

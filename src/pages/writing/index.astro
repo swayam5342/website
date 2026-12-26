@@ -9,11 +9,11 @@ const day = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 
 const months = [...new Set(writing.map((w) => month(w.data.published)))].map((name) => ({ name, pieces: writing.filter((w) => month(w.data.published) === name) }));
 ---
 <Page title="Writing" description="Articles on security, systems, backend work and AI tools.">
-  <header class="band"><div class="wrap">
+  <header class="band"><div class="wrap"><div>
     <p class="mono"><span>01 /</span> Writing</p>
     <h1>Field reports.</h1>
     <p>What I built, what broke, and what I found inside.</p>
-  </div></header>
+  </div><pen-nib><canvas aria-hidden="true"></canvas></pen-nib></div></header>
   <div class="wrap articles">
     <aside>
       <p class="mono soft">Subjects</p>
@@ -47,6 +47,7 @@ const months = [...new Set(writing.map((w) => month(w.data.published)))].map((na
   </div>
 </Page>
 <script>
+  import '../../elements/nib';
   const page = document.querySelector('.articles')!, cards = [...page.querySelectorAll<HTMLElement>('[data-words]')], picks = [...page.querySelectorAll<HTMLElement>('[data-pick]')];
   const box = page.querySelector<HTMLInputElement>('input[type=search]')!, none = page.querySelector<HTMLElement>('.none')!, total = page.querySelector('[data-total]')!;
   let pick = '';
@@ -70,6 +71,9 @@ const months = [...new Set(writing.map((w) => month(w.data.published)))].map((na
   fromAddress();
 </script>
 <style>
+  .band .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 380px); align-items: center; gap: 20px 40px; }
+  pen-nib canvas { display: block; width: 100%; height: 280px; }
+  @media (max-width: 760px) { .band .wrap { grid-template-columns: minmax(0, 1fr); } pen-nib canvas { height: 190px; } }
   .articles { display: grid; grid-template-columns: 215px minmax(0, 1fr); gap: 30px 68px; padding-block: 50px 100px; }
   aside button { display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 48px; padding: 0; border: 0; border-bottom: 1px solid var(--line); background: none; text-align: left; cursor: pointer; font-size: 16px; }
   aside > div { margin-top: 14px; }

@@ -15,6 +15,9 @@ import { SCHEMES } from '../src/schemes.ts';
 import { network, routeLeft } from '../src/logic/network.ts';
 import { board, flip } from '../src/logic/parity.ts';
 import { ACROSS, DOWN, Worm } from '../src/logic/worm.ts';
+import { Drive, LANES, STAGE, TOP } from '../src/logic/drive.ts';
+import { Fragment } from '../src/logic/fragment.ts';
+import { between, Tunnel } from '../src/logic/tunnel.ts';
 
 test('the threshold grid holds every step once', () => {
   assert.equal(new Set(THRESHOLDS).size, 64);
@@ -237,4 +240,56 @@ test('6502 snake: waits, eats, grows, crashes and starts again', async () => {
   press(' ');
   m._emu_run_cycles(2_000_000);
   assert.deepEqual([score(), length()], ['0', 3]);
+});
+
+test('Hot Path: careful driving goes further than none, and crashes only slow you down', () => {
+  const race = (drive: (d: Drive) => number, seed: number) => {
+    const d = new Drive(sequence(seed));
+    let crashes = 0;
+    for (let i = 0; i < 60 * 600 && !d.over; i++) { const was = d.shaken; d.step(1 / 60, drive(d)); if (d.shaken > was) crashes++; assert.ok(d.speed >= 0 && d.speed <= TOP && Math.abs(d.x) <= 1.9); }
+    assert.ok(d.over, 'the clock always runs out in the end');
+    return { z: d.z, crashes, passed: d.passed };
+  };
+  // Aims for the lane whose next car is furthest away, and leans into the bend.
+  const careful = (d: Drive) => {
+    const free = (x: number) => Math.min(...d.cars.filter((c) => c.z > d.z - 5 && Math.abs(c.x - x) < 0.45).map((c) => c.z - d.z), 300);
+    const lane = [...LANES].sort((a, b) => free(b) - Math.abs(b - d.x) * 25 - free(a) + Math.abs(a - d.x) * 25)[0];
+    return Math.max(-1, Math.min(1, (lane - d.x) * 6 + d.curve(d.z) / 0.0045 * 0.6));
+  };
+  for (const seed of [1, 2, 3]) {
+    const good = race(careful, seed), none = race(() => 0, seed);
+    assert.ok(good.z > none.z * 1.5 && good.z > 3 * STAGE, `${good.z} m against ${none.z} m`);
+    assert.ok(good.passed > 40 && good.crashes < good.passed / 4, `${good.passed} passed, ${good.crashes} crashes`);
+  }
+});
+
+test('Tunnel: every opening can be reached, and missing one ends the run', () => {
+  for (const seed of [1, 2, 3, 4, 5]) {
+    const t = new Tunnel(sequence(seed));
+    for (let i = 0; i < 60 * 400 && t.passed < 200; i++) {
+      const next = t.gates.find((g) => !g.lit)!, off = between(t.angle, next.open);
+      t.step(1 / 60, Math.max(-1, Math.min(1, off * 12)));
+      assert.ok(!t.over, `seed ${seed} stopped at gate ${t.passed}`);
+    }
+    assert.equal(t.passed, 200);
+  }
+  const still = new Tunnel(sequence(9));
+  for (let i = 0; i < 60 * 60 && !still.over; i++) still.step(1 / 60, 0);
+  assert.ok(still.over);
+});
+
+test('Fragment: packets split in two, waves follow each other, and three hits end it', () => {
+  const f = new Fragment(sequence(4), 160);
+  assert.equal(f.packets.length, 3);
+  const big = f.packets[0];
+  f.shots.push({ x: big.x, y: big.y, vx: 0, vy: 0, life: 1 });
+  f.step(1 / 60, 0, false, false);
+  assert.deepEqual([f.points, f.packets.filter((p) => p.size === 1).length, f.packets.length], [20, 2, 4]);
+  f.packets = [];
+  f.step(1 / 60, 0, false, false);
+  assert.deepEqual([f.wave, f.packets.length], [2, 4]);
+  assert.ok(f.packets.every((p) => f.apart(p.x, p.y, f.x, f.y) > 20));
+  assert.equal(f.apart(1, 1, 159, 99), Math.hypot(2, 2));
+  for (let i = 0; i < 60 * 900 && !f.over; i++) { f.step(1 / 60, 0, false, false); assert.ok(f.x >= 0 && f.x < f.wide && f.y >= 0 && f.y < 100); }
+  assert.deepEqual([f.over, f.lives], [true, 0]);
 });

@@ -11,6 +11,7 @@
     "build": "astro check && astro build",
     "preview": "astro preview",
     "pdf": "npm run build && node scripts/pdf.mjs && npm run build",
+    "pictures": "node scripts/pictures.mjs",
     "test": "node --test tests/*.test.ts"
   },
   "dependencies": {

@@ -1,0 +1,8 @@
+---
+import BigGame from './BigGame.astro';
+---
+<BigGame tag="tunnel-game" id="tunnel" label="Tunnel. The left and right arrow keys slide the ship round the wall." note="Fly through the opening in every gate." stats={[['points', 'Gates'], ['speed', 'Speed']]}>
+  <p>Left and right arrows, or A and D, to slide round the wall. On a phone, hold the left or right half of the screen.</p>
+  <p class="soft">The openings get narrower and you get faster. One miss ends the run.</p>
+</BigGame>
+<script>import '../games/tunnel';</script>
