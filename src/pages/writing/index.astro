@@ -34,7 +34,7 @@ const months = [...new Set(writing.map((w) => month(w.data.published)))].map((na
               <time class="mono soft" datetime={w.data.published.toISOString().slice(0, 10)}>{day(w.data.published)}</time>
               <div>
                 <p class="mono act">{subject(w.data.subject).name}</p>
-                <h3><a href={`/writing/${w.id}/`}>{w.data.title}</a></h3>
+                <h3><a href={`/writing/${w.id}`}>{w.data.title}</a></h3>
                 <p class="soft">{w.data.opening}</p>
                 <p class="topics">{w.data.topics.map((t) => <a href={`#${t}`} data-pick={t}>{t}</a>)}</p>
               </div>

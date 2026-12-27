@@ -1,12 +1,14 @@
 ---
 import Arrow from '../components/Arrow.astro';
 import Page from '../layouts/Page.astro';
+import Sky from '../components/Sky.astro';
 import Shot from '../components/Shot.astro';
 import { ALSO, PROJECTS } from '../projects';
 import { SITE, subject } from '../site';
 ---
 <Page title="Projects" description="Tools and services built by Swayam Prakash Yadav, with code, project sites and articles.">
-  <div class="wrap page">
+  <Sky clouds />
+  <div class="wrap page under-sky">
     <div class="head"><h1>Projects <span class="number">{PROJECTS.length}</span></h1><p>What each one does, what it’s made with, and where to find it.</p></div>
     <project-filter hidden><p class="mono" role="status"></p><button class="btn" type="button">Show all</button></project-filter>
     <ul class="tiles">
@@ -20,7 +22,7 @@ import { SITE, subject } from '../site';
           <p class="links">
             {p.site && <a href={p.site}>Site <Arrow /></a>}
             {p.code && <a href={p.code}>Code <Arrow /></a>}
-            {p.article && <a href={`/writing/${p.article}/`}>Article <Arrow way="right" /></a>}
+            {p.article && <a href={`/writing/${p.article}`}>Article <Arrow way="right" /></a>}
           </p>
         </li>
       ))}

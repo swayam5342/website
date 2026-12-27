@@ -1,6 +1,8 @@
 ---
 import Page from '../layouts/Page.astro';
+import Sky from '../components/Sky.astro';
 ---
 <Page title="Page not found">
-  <div class="wrap page"><div class="head"><h1>This page isn’t here</h1><p>The address may have changed. The <a href="/writing/">list of articles</a> is a good place to look, or press Ctrl K to search.</p></div></div>
+  <Sky clouds from={90} />
+  <div class="wrap page under-sky"><div class="head"><h1>This page isn’t here</h1><p>The address may have changed. The <a href="/writing">list of articles</a> is a good place to look, or press Ctrl K to search.</p></div></div>
 </Page>

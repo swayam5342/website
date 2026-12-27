@@ -86,7 +86,7 @@ export const WORK: Entry[] = [
     tools: 'TypeScript, Kubernetes, Docker, MongoDB, OAuth2',
   },
   {
-    name: 'Nexus Android banking trojan', about: 'Static malware analysis', link: '/writing/nexus-android-banker/',
+    name: 'Nexus Android banking trojan', about: 'Static malware analysis', link: '/writing/nexus-android-banker',
     points: ['Took apart a two-stage trojan aimed at Indian bank users. Published its indicators and YARA rules.'],
   },
   {

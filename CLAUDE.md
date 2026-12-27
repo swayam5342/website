@@ -17,13 +17,16 @@ Astro 7, MDX and TypeScript, built to static files. `README.md` says where every
 
 ## Choices to keep
 
+- Addresses have no slash at the end. `trailingSlash` in `astro.config.mjs` and `vercel.json` must agree; Vercel forwards old addresses that have one.
 - Pages use the full width. Articles have a wide reading column.
 - Tributary is second in both the projects and the résumé.
-- Projects has no filter bar. Clicking a label on a project card (Go, for example) filters the list. The home page cards link to `/projects/#show=<label>`.
+- Projects has no filter bar. Clicking a label on a project card (Go, for example) filters the list. The home page cards link to `/projects#show=<label>`.
 - Cobalt is the default colour scheme: `BASE` in `src/schemes.ts`, with the same values in `src/styles/site.css`. The first design's pink is the Magenta scheme.
 - Colour schemes live inside the light/dark menu in the header (`src/schemes.ts`). Every scheme needs light and dark colours, and a test checks their contrast. `data-theme` holds light or dark and `data-scheme` the scheme.
 - Only `.colours [data-pick]` buttons change the scheme. Other pages use `data-pick` for their own filters.
 - The hero shader samples `public/media/ink.webp` and prints dots about one CSS pixel wide.
+- `Sky.astro` is the moving strip on About (ink), Projects and the 404 page (clouds). Demos and Arcade have their own moving picture, Writing's stays still, and articles and the résumé have none.
+- `public/media/sky.webp` is a grey map for the shader: cloud is dark, sky is light, and it repeats sideways.
 - `SITE.email` is empty on purpose. The two résumé PDFs do show contact details, which was agreed.
 - Résumé downloads are two hand-made PDFs, `-cyber.pdf` and `-sde.pdf`. Each certificate opens its PDF in `public/pdf/`, with the issuer's Verify link beside it.
 - Keep robots.txt, sitemap.xml, llms.txt and the 404 page up to date when pages change. The first three are generated in `src/pages/`.

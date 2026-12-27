@@ -10,7 +10,7 @@ MCP (the Model Context Protocol) lets AI clients like Claude Desktop, Claude Cod
 
 Most APIs already describe themselves in an OpenAPI spec, a Postman collection or a GraphQL schema. **PlugIt** reads that description and serves it as MCP tools. It's a single Go binary, it runs only on your machine, and it has no accounts and no telemetry.
 
-I wrote about why I built PlugIt, and its first version, in [an earlier post](/writing/plugit/). Since then it has learned GraphQL and HAR browser captures, and its engine became a separate Go library. This post is the full tour.
+I wrote about why I built PlugIt, and its first version, in [an earlier post](/writing/plugit). Since then it has learned GraphQL and HAR browser captures, and its engine became a separate Go library. This post is the full tour.
 
 The conversion is the easy part. The hard part is that you're giving a language model a live API and your credentials. Most of this post is about how PlugIt keeps that safe.
 

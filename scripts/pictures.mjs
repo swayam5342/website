@@ -83,7 +83,7 @@ async function photograph(id, mode) {
     await page('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1.5, mobile: false });
     await page('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: mode }] });
     await page('Emulation.setFocusEmulationEnabled', { enabled: true });
-    await page('Page.navigate', { url: `${SITE}/${folder}/${id}/` });
+    await page('Page.navigate', { url: `${SITE}/${folder}/${id}` });
     const { result, exceptionDetails } = await page('Runtime.evaluate', { awaitPromise: true, returnByValue: true, expression: `(async () => {
       while (document.readyState !== 'complete' || !location.href.startsWith('http')) await new Promise((r) => setTimeout(r, 50));
       ${HELPERS}

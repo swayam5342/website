@@ -5,7 +5,7 @@ import { SITE } from '../site';
 
 export async function GET({ site }: APIContext) {
   return rss({
-    title: SITE.name, description: SITE.description, site: site!,
-    items: (await allWriting()).map((w) => ({ title: w.data.title, description: w.data.opening, pubDate: w.data.published, link: `/writing/${w.id}/`, categories: w.data.topics })),
+    title: SITE.name, description: SITE.description, site: site!, trailingSlash: false,
+    items: (await allWriting()).map((w) => ({ title: w.data.title, description: w.data.opening, pubDate: w.data.published, link: `/writing/${w.id}`, categories: w.data.topics })),
   });
 }

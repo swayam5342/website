@@ -11,7 +11,7 @@ const demos = await allDemos(), kinds = [...new Set(demos.map((d) => d.data.kind
       <button type="button" data-pick="" aria-pressed="true">Everything</button>
       {kinds.map((k) => <button type="button" data-pick={k} aria-pressed="false">{k}</button>)}
     </div>
-    <div class="cards">{demos.map((d) => <DemoCard href={`/demos/${d.id}/`} cover={d.id} title={d.data.title} text={d.data.opening} foot={d.data.madeWith.join(', ')} kind={d.data.kind} />)}</div>
+    <div class="cards">{demos.map((d) => <DemoCard href={`/demos/${d.id}`} cover={d.id} title={d.data.title} text={d.data.opening} foot={d.data.madeWith.join(', ')} kind={d.data.kind} />)}</div>
   </div>
 </Page>
 <script>

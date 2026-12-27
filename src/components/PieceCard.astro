@@ -7,7 +7,7 @@ const { piece, lead = false } = Astro.props;
 const { title, opening, published, topics } = piece.data;
 const kind = subject(piece.data.subject);
 ---
-<a class:list={['card', { lead }]} href={`/writing/${piece.id}/`} data-subject={kind.id} data-topics={topics.join(' ')} data-words={`${title} ${opening} ${kind.name} ${topics.join(' ')}`.toLowerCase()}>
+<a class:list={['card', { lead }]} href={`/writing/${piece.id}`} data-subject={kind.id} data-topics={topics.join(' ')} data-words={`${title} ${opening} ${kind.name} ${topics.join(' ')}`.toLowerCase()}>
   <Cover of={piece.id} />
   <div>
     <h3>{title}</h3>

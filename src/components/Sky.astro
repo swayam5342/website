@@ -1,0 +1,15 @@
+---
+/** A strip of moving picture behind the top of a page, fading into it. Ink by default, or drifting clouds. */
+interface Props { clouds?: boolean; /** Where in the film to start, so pages that share a picture don't look the same. */ from?: number }
+const { clouds, from } = Astro.props;
+---
+<div class="top-strip"><div class:list={['sky', { clouds }]} aria-hidden="true"><home-field data-sheet={clouds ? '/media/sky.webp' : undefined} data-from={from}><canvas></canvas></home-field></div></div>
+<script>import '../elements/hero';</script>
+<style>
+  .top-strip { position: relative; }
+  .sky { position: absolute; inset: 0 0 auto; height: 440px; overflow: hidden; -webkit-mask: linear-gradient(#000 35%, transparent); mask: linear-gradient(#000 35%, transparent); }
+  .clouds { height: 380px; }
+  home-field { display: block; position: absolute; inset: 0; }
+  canvas { width: 100%; height: 100%; }
+  @media (max-width: 960px) { .sky { height: 210px; } }
+</style>

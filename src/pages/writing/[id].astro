@@ -23,10 +23,10 @@ const related = (await allWriting())
   .sort((a, b) => b.near - a.near).slice(0, 3).map((r) => r.w);
 ---
 <Page title={title} description={opening} picture={`/covers/${piece.id}-link.png`}>
-  <Reading title={title} opening={opening} headings={headings} back={{ href: '/writing/', name: 'Writing' }} facts={[kind.name, showDate(published)]} share>
+  <Reading title={title} opening={opening} headings={headings} back={{ href: '/writing', name: 'Writing' }} facts={[kind.name, showDate(published)]} share>
     <Content components={{ Aside, Live, Maths }} />
     <Fragment slot="end">
-      {topics.length > 0 && <div class="filed"><b>Filed under</b><div class="chips">{topics.map((t) => <a href={`/writing/#${t}`}>{t}</a>)}</div></div>}
+      {topics.length > 0 && <div class="filed"><b>Filed under</b><div class="chips">{topics.map((t) => <a href={`/writing#${t}`}>{t}</a>)}</div></div>}
       <section class="more"><h2>Read next</h2><div>{related.map((r) => <PieceCard piece={r} />)}</div></section>
     </Fragment>
   </Reading>

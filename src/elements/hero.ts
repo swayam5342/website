@@ -2,12 +2,12 @@ import { cover } from '../press/covers';
 import { press, readInks, redrawWith } from '../press/paint';
 import { FIELD } from './field.frag';
 
-/** The moving picture at the top of the home page. It only plays: nothing in it reacts to the pointer. */
+/** The moving picture at the top of the home page and some others. It only plays: nothing in it reacts to the pointer. */
 class HomeField extends HTMLElement {
   private canvas!: HTMLCanvasElement;
   private gl: WebGLRenderingContext | null = null;
   private at: Record<string, WebGLUniformLocation | null> = {};
-  private clock = 14;
+  private clock = +(this.dataset.from ?? 14);
   private last = 0;
   private late = 0;
   /** Screen pixels added to each dot on slow graphics chips, so there are fewer dots to work out. */
@@ -25,7 +25,7 @@ class HomeField extends HTMLElement {
       return;
     }
     this.sheet.onload = () => { this.load(); this.draw(); this.wake(); };
-    this.sheet.src = '/media/ink.webp';
+    this.sheet.src = this.dataset.sheet ?? '/media/ink.webp';
     redrawWith(this, () => { this.size(); this.draw(); });
     this.canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); this.gl = null; });
     this.canvas.addEventListener('webglcontextrestored', () => { this.start(); this.load(); this.size(); this.draw(); this.wake(); });
@@ -50,7 +50,7 @@ class HomeField extends HTMLElement {
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     gl.enableVertexAttribArray(0);
     gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-    for (const n of ['uSize', 'uTime', 'uScale', 'uShift', 'uInk1', 'uInk2', 'uInk3']) this.at[n] = gl.getUniformLocation(program, n);
+    for (const n of ['uSize', 'uTime', 'uDrift', 'uScale', 'uShift', 'uInk1', 'uInk2', 'uInk3']) this.at[n] = gl.getUniformLocation(program, n);
     this.gl = gl;
     return true;
   }
@@ -75,10 +75,11 @@ class HomeField extends HTMLElement {
     this.canvas.style.width = `${this.canvas.width * dot}px`; this.canvas.style.height = `${this.canvas.height * dot}px`;
     gl.viewport(0, 0, this.canvas.width, this.canvas.height);
     gl.uniform2f(this.at.uSize, this.canvas.width, this.canvas.height);
-    // The sheet is 3 by 2. It spans the full width, or on phones sits above the words.
-    const shape = box.width / box.height / 1.5, high = box.width < 760 ? 1 / 0.62 : Math.min(1, 1 / shape);
+    // The ink sheet is 3 by 2. It spans the full width, or on phones sits above the words.
+    const clouds = !!this.dataset.sheet, shape = box.width / box.height / (clouds ? 1800 / 832 : 1.5), high = box.width < 760 && !clouds ? 1 / 0.62 : Math.min(1, 1 / shape);
     gl.uniform2f(this.at.uScale, shape * high, high);
     gl.uniform2f(this.at.uShift, 0, Math.max(0, Math.min(1 - high, high * 0.4)));
+    gl.uniform1f(this.at.uDrift, clouds ? 0.005 : 0);
     readInks().forEach((c, i) => gl.uniform3f(this.at[`uInk${i + 1}`], c[0] / 255, c[1] / 255, c[2] / 255));
   }
 

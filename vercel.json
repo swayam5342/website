@@ -1,6 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "astro",
+  "trailingSlash": false,
   "headers": [
     {
       "source": "/(.*)",
@@ -14,11 +15,11 @@
     }
   ],
   "redirects": [
-    { "source": "/contact{/}?", "destination": "/about/", "permanent": true },
-    { "source": "/skills{/}?", "destination": "/resume/", "permanent": true },
-    { "source": "/certificates/:path*{/}?", "destination": "/resume/", "permanent": true },
-    { "source": "/projects/:slug{/}?", "destination": "/projects/", "permanent": true },
-    { "source": "/pdf/:name(resume|swayam_resume).pdf", "destination": "/resume/", "permanent": true },
+    { "source": "/contact{/}?", "destination": "/about", "permanent": true },
+    { "source": "/skills{/}?", "destination": "/resume", "permanent": true },
+    { "source": "/certificates/:path*{/}?", "destination": "/resume", "permanent": true },
+    { "source": "/projects/:slug{/}?", "destination": "/projects", "permanent": true },
+    { "source": "/pdf/:name(resume|swayam_resume).pdf", "destination": "/resume", "permanent": true },
     { "source": "/pdf/Networking_Basics_certificate.pdf", "destination": "/pdf/networking_basics.pdf", "permanent": true }
   ]
 }

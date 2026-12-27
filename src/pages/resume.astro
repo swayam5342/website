@@ -43,7 +43,7 @@ const month = (d: Date) => d.toLocaleDateString('en-GB', { month: 'short', year:
     </section>
     <section data-cv>
       <h2>Writing</h2>
-      <ul class="list">{writing.map((w) => <li><a href={`/writing/${w.id}/`}>{w.data.title}</a><span class="mono">{month(w.data.published)}</span></li>)}</ul>
+      <ul class="list">{writing.map((w) => <li><a href={`/writing/${w.id}`}>{w.data.title}</a><span class="mono">{month(w.data.published)}</span></li>)}</ul>
     </section>
     <section data-cv><h2>Community</h2>{COMMUNITY.map((e) => <ResumeEntry entry={e} />)}</section>
     <section>

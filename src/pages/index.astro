@@ -12,35 +12,35 @@ import { count, showDate, subject } from '../site';
 
 const writing = await allWriting(), demos = await allDemos(), [lead, ...rest] = writing;
 /** The projects page, showing only what has this label. */
-const only = (label: string) => `/projects/#show=${encodeURIComponent(label)}`;
+const only = (label: string) => `/projects#show=${encodeURIComponent(label)}`;
 const shown = PROJECTS.filter((p) => p.home);
 ---
 <Page>
   <Hero />
   <nav class="doors wrap" aria-label="Sections">
-    <a href="/writing/"><span class="mono">01 / Read</span><b>Articles <Arrow /></b></a>
+    <a href="/writing"><span class="mono">01 / Read</span><b>Articles <Arrow /></b></a>
     <a href="#work"><span class="mono">02 / Build</span><b>Selected projects <Arrow way="down" /></b></a>
-    <a href="/arcade/"><span class="mono">03 / Play</span><b>The arcade <Arrow /></b></a>
-    <a href="/resume/"><span class="mono">04 / Meet</span><b>Résumé <Arrow /></b></a>
+    <a href="/arcade"><span class="mono">03 / Play</span><b>The arcade <Arrow /></b></a>
+    <a href="/resume"><span class="mono">04 / Meet</span><b>Résumé <Arrow /></b></a>
   </nav>
 
   <section class="wrap notes">
     <p class="tag"><b>01</b>Writing</p>
-    <div class="head"><h2>Things I’ve taken apart</h2><a class="go" href="/writing/">All {writing.length} articles <Arrow /></a></div>
+    <div class="head"><h2>Things I’ve taken apart</h2><a class="go" href="/writing">All {writing.length} articles <Arrow /></a></div>
     <article class="lead">
-      <a class="pic" href={`/writing/${lead.id}/`} tabindex="-1" aria-hidden="true"><Cover of={lead.id} /></a>
+      <a class="pic" href={`/writing/${lead.id}`} tabindex="-1" aria-hidden="true"><Cover of={lead.id} /></a>
       <div>
         <p class="mono"><span class="act">{subject(lead.data.subject).name}</span><span class="soft">{showDate(lead.data.published)}</span></p>
-        <h3><a href={`/writing/${lead.id}/`}>{lead.data.title}</a></h3>
+        <h3><a href={`/writing/${lead.id}`}>{lead.data.title}</a></h3>
         <p class="soft">{lead.data.opening}</p>
-        <a class="go" href={`/writing/${lead.id}/`}>Read the article <Arrow way="right" /></a>
+        <a class="go" href={`/writing/${lead.id}`}>Read the article <Arrow way="right" /></a>
       </div>
     </article>
     <div class="three">
       {rest.slice(0, 3).map((w) => (
         <article>
           <p class="mono"><span class="act">{subject(w.data.subject).name}</span><span class="soft">{showDate(w.data.published)}</span></p>
-          <h3><a href={`/writing/${w.id}/`}>{w.data.title}</a></h3>
+          <h3><a href={`/writing/${w.id}`}>{w.data.title}</a></h3>
         </article>
       ))}
     </div>
@@ -49,13 +49,13 @@ const shown = PROJECTS.filter((p) => p.home);
   <section class="work" id="work">
     <div class="wrap">
       <p class="tag"><b>02</b>Projects</p>
-      <div class="head"><h2>Built to deal with<br />things I can’t trust</h2><a class="go" href="/projects/">All {PROJECTS.length} projects <Arrow /></a></div>
+      <div class="head"><h2>Built to deal with<br />things I can’t trust</h2><a class="go" href="/projects">All {PROJECTS.length} projects <Arrow /></a></div>
       <div class="two">
         {shown.map((p) => (
           <article>
             <div class="shot"><Shot project={p} /><i><Arrow /></i></div>
             <p class="mono"><a class="act" href={only(subject(p.subject).name)}>{subject(p.subject).name}</a><span>{p.madeWith.map((t, i) => <>{i > 0 && ', '}<a href={only(t)}>{t}</a></>)}</span></p>
-            <h3><a href={`/projects/#${p.id}`}>{p.name}</a></h3>
+            <h3><a href={`/projects#${p.id}`}>{p.name}</a></h3>
             <p class="what">{p.what}</p>
           </article>
         ))}
@@ -68,9 +68,9 @@ const shown = PROJECTS.filter((p) => p.home);
       <p class="tag"><b>03</b>Demos and games</p>
       <h2>Take one apart<br />yourself</h2>
       <p class="soft">A 6502 computer, a regex engine and a world of falling sand, all running in the page. There are {demos.length} demos and {count(GAMES.length, 'game')}.</p>
-      <p class="both"><a class="btn main" href="/demos/">Open the demos</a><a class="go" href="/arcade/">Visit the arcade <Arrow way="right" /></a></p>
+      <p class="both"><a class="btn main" href="/demos">Open the demos</a><a class="go" href="/arcade">Visit the arcade <Arrow way="right" /></a></p>
     </div>
-    <a class="stone" href="/demos/" tabindex="-1" aria-hidden="true"><cut-gem><canvas></canvas></cut-gem></a>
+    <a class="stone" href="/demos" tabindex="-1" aria-hidden="true"><cut-gem><canvas></canvas></cut-gem></a>
   </section>
 
   <section class="wrap box">

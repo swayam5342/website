@@ -17,7 +17,7 @@ const others = [1, 2].map((n) => GAMES[(GAMES.indexOf(game) + n) % GAMES.length]
 ---
 <Page title={game.title} description={game.what} picture={`/covers/${game.id}-link.png`}>
   <div class="wrap page">
-    <a class="back" href="/arcade/"><span aria-hidden="true">←</span> Arcade</a>
+    <a class="back" href="/arcade"><span aria-hidden="true">←</span> Arcade</a>
     <div class="head"><h1>{game.title}</h1><p>{game.what}</p></div>
     {game.id === 'hot-path' && <Drive />}
     {game.id === 'tunnel' && <Tunnel />}
@@ -28,7 +28,7 @@ const others = [1, 2].map((n) => GAMES[(GAMES.indexOf(game) + n) % GAMES.length]
     {game.id === 'worm' && <Worm />}
     {game.id === 'port-knock' && <PortKnock />}
     {game.id === 'parity' && <Parity />}
-    <p class="next">Next: {others.map((o, i) => <>{i > 0 && ' or '}<a href={`/arcade/${o.id}/`}>{o.title}</a></>)}</p>
+    <p class="next">Next: {others.map((o, i) => <>{i > 0 && ' or '}<a href={`/arcade/${o.id}`}>{o.title}</a></>)}</p>
   </div>
 </Page>
 <script>import '../../elements/full';</script>

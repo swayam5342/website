@@ -1,18 +1,19 @@
 ---
 import { GAMES } from '../games';
 import Page from '../layouts/Page.astro';
+import Sky from '../components/Sky.astro';
 import { allDemos, allWriting } from '../pieces';
 import { ALSO, PROJECTS } from '../projects';
 import { SITE } from '../site';
 const tally = [
-  { n: (await allWriting()).length, what: 'articles', href: '/writing/' },
-  { n: PROJECTS.length + ALSO.length, what: 'projects', href: '/projects/' },
-  { n: (await allDemos()).length, what: 'demos', href: '/demos/' },
-  { n: GAMES.length, what: 'games', href: '/arcade/' },
+  { n: (await allWriting()).length, what: 'articles', href: '/writing' },
+  { n: PROJECTS.length + ALSO.length, what: 'projects', href: '/projects' },
+  { n: (await allDemos()).length, what: 'demos', href: '/demos' },
+  { n: GAMES.length, what: 'games', href: '/arcade' },
 ];
 ---
 <Page title="About" description="Who Swayam Prakash Yadav is, what he works on, and how to reach him.">
-  <div class="top"><div class="sky" aria-hidden="true"><home-field><canvas></canvas></home-field></div></div>
+  <Sky />
   <div class="wrap page">
     <div class="intro">
       <div>
@@ -20,7 +21,7 @@ const tally = [
         <h1>I take things<br />apart to see<br /><em>how they work.</em></h1>
       </div>
       <figure>
-        <button type="button" aria-label="Swayam Prakash Yadav. Hover, focus or tap to see the photo in colour."><img src="/covers/portrait.png" alt="" width="420" height="560" /><img class="colour" src="/covers/portrait-colour.jpg" alt="" width="630" height="840" /></button>
+        <button type="button" aria-label="Swayam Prakash Yadav. Hover, focus or tap to see the photo in colour."><img src="/covers/portrait.png" alt="" width="420" height="560" /><img class="colour" src="/covers/portrait-colour.png" alt="" width="420" height="560" /></button>
         <figcaption class="mono soft">Fig. 001 / The student</figcaption>
       </figure>
     </div>
@@ -43,18 +44,13 @@ const tally = [
         <p class="links">
           <a class="btn main" href={SITE.linkedin}>LinkedIn</a><a class="btn" href={SITE.github}>GitHub</a><a class="btn" href={SITE.blog}>Blog</a>
           {SITE.email && <a class="btn" href={`mailto:${SITE.email}`}>{SITE.email}</a>}
-          <a class="btn" href="/resume/">Résumé</a>
+          <a class="btn" href="/resume">Résumé</a>
         </p>
       </div>
     </section>
   </div>
 </Page>
-<script>import '../elements/hero';</script>
 <style>
-  .top { position: relative; }
-  .sky { position: absolute; inset: 0 0 auto; height: 440px; overflow: hidden; -webkit-mask: linear-gradient(#000 35%, transparent); mask: linear-gradient(#000 35%, transparent); }
-  .sky home-field { display: block; position: absolute; inset: 0; }
-  .sky canvas { width: 100%; height: 100%; }
   /* The gap and the photo shrink with the window's height, so the whole headline shows without scrolling. */
   .page { position: relative; padding-top: clamp(40px, 100svh - 740px, 180px); }
   .intro { display: grid; grid-template-columns: minmax(0, 1fr) clamp(220px, (100svh - 204px) * 0.75, 420px); gap: 32px 64px; align-items: end; }
@@ -70,7 +66,7 @@ const tally = [
     background-size: 14px 1px, 1px 14px, 14px 1px, 1px 14px, 14px 1px, 1px 14px, 14px 1px, 1px 14px;
   }
   figure img { position: relative; display: block; width: 100%; height: auto; image-rendering: pixelated; }
-  figure .colour { position: absolute; inset: 0; height: 100%; object-fit: cover; image-rendering: auto; opacity: 0; transition: opacity 0.35s; }
+  figure .colour { position: absolute; inset: 0; height: 100%; opacity: 0; transition: opacity 0.35s; }
   figure button:hover .colour, figure button:focus .colour { opacity: 1; }
   figcaption { margin-top: 18px; }
   .who { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px 64px; margin-top: 76px; font-size: 18px; line-height: 1.6; }
@@ -88,5 +84,5 @@ const tally = [
   section { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 20px 56px; }
   h2 { font-size: clamp(34px, 4vw, 56px); }
   .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
-  @media (max-width: 960px) { .page { padding-top: 215px; } .sky { height: 210px; } .intro, .who, section { grid-template-columns: minmax(0, 1fr); } figure { max-width: 420px; padding: 11px; } figure img { image-rendering: auto; } .tally { grid-template-columns: 1fr 1fr; } .tally a:nth-child(3) { border-left: 0; } .tally a:nth-child(n + 3) { border-top: 1px solid var(--line); } }
+  @media (max-width: 960px) { .page { padding-top: 215px; } .intro, .who, section { grid-template-columns: minmax(0, 1fr); } figure { max-width: 420px; padding: 11px; } figure img { image-rendering: auto; } .tally { grid-template-columns: 1fr 1fr; } .tally a:nth-child(3) { border-left: 0; } .tally a:nth-child(n + 3) { border-top: 1px solid var(--line); } }
 </style>

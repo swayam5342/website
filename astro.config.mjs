@@ -6,7 +6,7 @@ import { FIRST } from './src/first.js';
 export default defineConfig({
   // Change this if the site moves to another address. Feeds, the sitemap and link previews use it.
   site: 'https://swayam.li',
-  trailingSlash: 'always',
+  trailingSlash: 'never',
   integrations: [mdx()],
   // The content security policy, written into every built page. Astro adds the hash of each script it puts in a page.
   // It isn't applied in `npm run dev`, so try anything new with `npm run build` and `npm run preview`.

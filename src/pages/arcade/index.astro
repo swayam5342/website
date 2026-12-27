@@ -6,7 +6,7 @@ import { GAMES } from '../../games';
 <Page title="Arcade" description={`Small games that run in the browser: ${GAMES.map((g) => g.title).join(', ')}.`}>
   <div class="wrap page">
     <div class="top"><div><h1>Arcade <span class="number">{GAMES.length}</span></h1><p>Small games that run in the page, on a keyboard or a phone.</p></div><joy-stick><canvas aria-hidden="true"></canvas></joy-stick></div>
-    <div class="cards">{GAMES.map((g) => <DemoCard href={`/arcade/${g.id}/`} cover={g.id} title={g.title} text={g.what} foot={g.play} />)}</div>
+    <div class="cards">{GAMES.map((g) => <DemoCard href={`/arcade/${g.id}`} cover={g.id} title={g.title} text={g.what} foot={g.play} />)}</div>
   </div>
 </Page>
 <script>

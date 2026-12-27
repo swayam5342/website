@@ -24,7 +24,7 @@ const { Content } = await render(demo);
 const parts = { Aside, CoverPress, Dots, Grain, Keys, Live, Machine, Maths, Regex, Turns, Walk };
 ---
 <Page title={title} description={opening} picture={`/covers/${demo.id}-link.png`}>
-  <Reading title={title} opening={opening} headings={[]} back={{ href: '/demos/', name: 'Demos' }} facts={[madeWith.join(', ')]}>
+  <Reading title={title} opening={opening} headings={[]} back={{ href: '/demos', name: 'Demos' }} facts={[madeWith.join(', ')]}>
     {code && <a slot="facts" href={code}>Code on GitHub</a>}
     <Content components={parts} />
   </Reading>

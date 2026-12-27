@@ -13,12 +13,12 @@ const full = title ? `${title}, ${SITE.short}` : SITE.name;
 const here = new URL(Astro.url.pathname, Astro.site);
 const menu = [
   { href: '/', name: 'Index' },
-  { href: '/about/', name: 'About' },
-  { href: '/writing/', name: 'Writing' },
-  { href: '/projects/', name: 'Projects' },
-  { href: '/resume/', name: 'Résumé' },
-  { href: '/demos/', name: 'Demos' },
-  { href: '/arcade/', name: 'Arcade' },
+  { href: '/about', name: 'About' },
+  { href: '/writing', name: 'Writing' },
+  { href: '/projects', name: 'Projects' },
+  { href: '/resume', name: 'Résumé' },
+  { href: '/demos', name: 'Demos' },
+  { href: '/arcade', name: 'Arcade' },
 ];
 const on = (href: string) => ((href === '/' ? Astro.url.pathname === '/' : Astro.url.pathname.startsWith(href)) ? 'page' : undefined);
 ---
@@ -75,7 +75,7 @@ const on = (href: string) => ((href === '/' ? Astro.url.pathname === '/' : Astro
     <main id="content"><slot /></main>
     <footer>
       <div class="wrap">
-        <p class="big"><a href="/about/">Say hello<span>.</span></a></p>
+        <p class="big"><a href="/about">Say hello<span>.</span></a></p>
         <div class="foot">
           <span>© {new Date().getUTCFullYear()} {SITE.name}</span>
           <nav aria-label="Footer">{menu.slice(1).map((m) => <a href={m.href}>{m.name}</a>)}<a href={SITE.blog}>Blog</a><a href={SITE.github}>GitHub</a><a href={SITE.linkedin}>LinkedIn</a><a href="/feed.xml">RSS</a></nav>

@@ -97,6 +97,9 @@ a:hover > .arrow, button:hover > .arrow, summary:hover > .arrow { transform: tra
 a:hover > .arrow.right { transform: translateX(4px); }
 a:hover > .arrow.down { transform: translateY(4px); }
 
+/* A page that starts under a strip of moving picture (Sky.astro). */
+.page.under-sky { position: relative; padding-top: 270px; }
+@media (max-width: 960px) { .page.under-sky { padding-top: 170px; } }
 /* The title and moving picture at the top of Demos and Arcade. */
 .page > .top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); align-items: end; gap: 20px 40px; margin: -20px 0 28px; }
 .top h1 { font-size: clamp(52px, 8vw, 118px); font-weight: 700; letter-spacing: -0.06em; }
