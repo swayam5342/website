@@ -1,0 +1,32 @@
+---
+title: Inside a cipher, round by round
+opening: Step through the rounds of AES and of DES, a Feistel cipher. Follow every bit, and watch one flipped bit spread through the block.
+order: 10
+kind: Systems
+pattern: folds
+madeWith: [TypeScript, SVG]
+---
+
+<Rounds heading="AES or DES, one step at a time" />
+
+## How to use it
+
+Press Step to move one step at a time, or Play to let it run. The row of numbered bars jumps straight to any round. You can type your own block and key, in hex.
+
+The strip in the middle shows how the rounds connect. When a round finishes, its output slides across and becomes the input of the next one.
+
+**AES** shows the block as a grid, before and after each step. Press any byte in the After grid to see which bytes it was made from, and the sum that made it.
+
+**DES** shows the two halves of the block, and below them every bit on its way through *F*. Pick an S-box to follow its bits and see the answer in its table. Tick Decrypt to send the result back through the same rounds with the keys reversed.
+
+## The flipped bit
+
+The demo runs the block twice. The second time, one bit is different, and every digit that comes out different is marked. The bars count the bits that differ at the end of each round.
+
+With the block and key it starts with, AES goes from 1 bit to 19 to 70, which is already more than half of the 128. DES goes 1, 5, 16, 30 and settles near 32 of its 64. Half is the goal, because two unrelated blocks differ in about half their bits.
+
+## How it was made
+
+Both ciphers are written in TypeScript and keep the result of every step. A test checks them against Node’s crypto library on 200 random blocks each. They’re for learning only: they’re slow, and the time they take could give away parts of the key.
+
+[AES and Feistel Ciphers, Part by Part](/writing/aes-and-feistel) explains what each step does and why it’s there.

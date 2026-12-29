@@ -37,6 +37,7 @@ const CARDS = {
   dots: ['demos', '.bench .stage', `await wait(900);`],
   keys: ['demos', '.bench .grids', `await wait(600);`],
   turns: ['demos', '.bench', `await wait(600);`, 760, 1],
+  rounds: ['demos', '.stage', `pick('[name=cipher]', 'des'); document.querySelector('[data-round="3"]').click(); document.querySelector('button[data-box="5"]').click(); document.querySelectorAll('.halves, .inside h4, .inside > p').forEach((e) => e.remove()); document.querySelector('.inside').style = 'margin: 0; padding: 0; border: 0'; document.activeElement.blur(); await wait(800);`],
   walk: ['demos', '.two', `pick('[name=way]', 'rows'); const n = document.querySelector('[name=done]'); n.value = 150; n.dispatchEvent(new Event('input', { bubbles: true })); await wait(300);`, 1000],
 };
 const HELPERS = `

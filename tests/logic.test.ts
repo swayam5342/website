@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { toDots, type Method } from '../src/logic/dots.ts';
+import { aes, sources } from '../src/logic/aes.ts';
+import { des, toBits, toHex } from '../src/logic/des.ts';
 import { combine, randomKey } from '../src/logic/keys.ts';
 import { averageFirst, averageWait, inOrder, takingTurns } from '../src/logic/turns.ts';
 import { route, trips } from '../src/logic/walk.ts';
@@ -8,7 +10,7 @@ import { cover } from '../src/press/covers.ts';
 import { inkAt, sequence, THRESHOLDS } from '../src/press/tone.ts';
 import { round, score } from '../src/logic/buffer.ts';
 import { DRILL_Y, Drill } from '../src/logic/drill.ts';
-import { createHash } from 'node:crypto';
+import { createCipheriv, createHash, randomBytes } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { assemble } from '../src/demos/cpu/assembler.ts';
 import { SCREEN, SCREEN_BYTES, SIDE, toPixels } from '../src/demos/cpu/screen.ts';
@@ -333,4 +335,29 @@ test('subleq: mistakes and faults are reported, not run', () => {
   const far = new Machine(subleq('99999 0').words);
   far.run(5);
   assert.deepEqual([far.fault, far.pc, far.steps], ['there is no address 99999', 0, 0]);
+});
+
+test('aes: matches the worked example in FIPS 197 and Node on random blocks', () => {
+  const bytes = (hex: string) => [...Buffer.from(hex, 'hex')], hex = (b: number[]) => Buffer.from(b).toString('hex');
+  const frames = aes(bytes('3243f6a8885a308d313198a2e0370734'), bytes('2b7e151628aed2a6abf7158809cf4f3c')), one = frames.filter((f) => f.round === 1);
+  assert.deepEqual(one.map((f) => f.step), ['sub', 'shift', 'mix', 'key']);
+  assert.deepEqual(one.map((f) => hex(f.state)), ['d42711aee0bf98f1b8b45de51e415230', 'd4bf5d30e0b452aeb84111f11e2798e5', '046681e5e0cb199a48f8d37a2806264c', 'a49c7ff2689f352b6b5bea43026a5049']);
+  assert.equal(hex(frames.at(-1)!.state), '3925841d02dc09fbdc118597196a0b32');
+  assert.deepEqual([sources('shift', 1), sources('mix', 6)], [[5], [4, 5, 6, 7]]);
+  for (let i = 0; i < 200; i++) {
+    const text = randomBytes(16), key = randomBytes(16);
+    assert.equal(hex(aes([...text], [...key]).at(-1)!.state), createCipheriv('aes-128-ecb', key, null).update(text).toString('hex'));
+  }
+});
+
+test('des: matches Node on random blocks, and the same rounds with the keys reversed undo it', () => {
+  assert.equal(toHex(des(toBits('0123456789abcdef'), toBits('133457799bbcdff1')).out), '85e813540f0ab405');
+  const [first] = des(toBits('0123456789abcdef'), toBits('133457799bbcdff1')).rounds;
+  assert.deepEqual([first.expanded, first.sum, first.boxes, first.f].map(toHex), ['7a15557a1555', '6117ba866527', '5c82b597', '234aa9bb']);
+  for (let i = 0; i < 200; i++) {
+    const text = randomBytes(8), key = randomBytes(8), k = toBits(key.toString('hex')), out = des(toBits(text.toString('hex')), k).out;
+    // Triple DES with one key three times is plain DES, which Node no longer offers by itself.
+    assert.equal(toHex(out), createCipheriv('des-ede3', Buffer.concat([key, key, key]), null).update(text).toString('hex'));
+    assert.equal(toHex(des(out, k, true).out), text.toString('hex'));
+  }
 });
