@@ -52,11 +52,14 @@ const others = [1, 2].map((n) => GAMES[(GAMES.indexOf(game) + n) % GAMES.length]
   .game .btn:disabled { opacity: 0.4; cursor: default; }
   core-sample .screen { display: grid; place-items: center; background: var(--wash); }
   core-sample canvas { width: min(100%, 480px); aspect-ratio: 96 / 132; max-height: 76vh; object-fit: contain; background: var(--bg); touch-action: none; }
+  /* Room for the full screen button, which would cover the board's corner. */
+  .game:is(canary-game) .screen { padding-top: 74px; }
+  @media (max-width: 1200px) { .game:is(port-knock, parity-game) .screen { padding-top: 74px; } }
   @media (max-width: 860px) {
     .game { grid-template-columns: minmax(0, 1fr); }
     .game .screen { min-height: 0; border-right: 0; border-bottom: 1px solid var(--ink); }
     canary-game .screen { padding: 14px; }
-    privilege-game svg { height: 520px; }
+    privilege-game .screen > svg { height: 520px; }
   }
 </style>
 <style>

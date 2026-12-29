@@ -14,9 +14,9 @@ class PrivilegeGame extends HTMLElement {
     const draw = () => {
       const box = svg.getBoundingClientRect(), w = box.width, h = box.height, small = w < 560;
       if (w < 10) return;
-      svg.replaceChildren(); svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
-      // On narrow screens the network runs from top to bottom.
-      const at = (i: number) => { const n = net.nodes[i], along = n.x, across = n.y; return small ? { x: 46 + across * (w - 92), y: 30 + along * (h - 60) } : { x: 54 + along * (w - 108), y: 24 + across * (h - 48) }; };
+      svg.replaceChildren(); svg.setAttribute('viewBox', `0 0 ${w} ${h}`); svg.classList.toggle('small', small);
+      // On narrow screens the network runs from top to bottom, and neighbours sit at two heights so their names fit.
+      const at = (i: number) => { const n = net.nodes[i], along = n.x, across = n.y, step = i === 0 || i === net.nodes.length - 1 ? 0 : i % 2 ? -18 : 18; return small ? { x: 46 + across * (w - 92), y: 30 + along * (h - 60) + step } : { x: 54 + along * (w - 108), y: 24 + across * (h - 48) }; };
       wires = net.links.map((l, i) => {
         const a = at(l.from), b = at(l.to), name = `${net.nodes[l.from].name} to ${net.nodes[l.to].name}`;
         const g = el('g', svg, { class: 'link', tabindex: playing ? 0 : -1, role: 'button', 'aria-label': name, 'aria-pressed': cut.has(i) ? 'true' : 'false' });
@@ -28,7 +28,7 @@ class PrivilegeGame extends HTMLElement {
         return g;
       });
       net.nodes.forEach((n, i) => {
-        const p = at(i), wide = n.name.length * 8.6 + 20;
+        const p = at(i), wide = small ? n.name.length * 7.4 + 12 : n.name.length * 8.6 + 20;
         const g = el('g', svg, { class: `node${i === 0 ? ' first' : i === net.nodes.length - 1 ? ' last' : ''}` });
         el('rect', g, { x: p.x - wide / 2, y: p.y - 16, width: wide, height: 32 });
         el('text', g, { x: p.x, y: p.y }).textContent = n.name;
