@@ -60,9 +60,9 @@ topics: ["dhcp", "networking"]
 - `src/games.ts` lists the games. Their rules are in `src/logic/`, without any drawing code, so they can be tested. Best scores stay in the player's browser.
 - `npm run pictures` plays each demo and game in the Chrome on your computer and saves the pictures for their cards in `public/play/`. Add ids to redo only some: `npm run pictures -- worm parity`. Start the site with `npm run dev` first. A card with no picture shows a printed pattern.
 
-## Not included
+## Comments
 
-Comments and visitor counts need a service behind the site, so they were left out.
+Articles have comments from [giscus](https://giscus.app), which is free and keeps them in this repo's GitHub Discussions, one thread per article. It needs the [giscus app](https://github.com/apps/giscus) installed on this repo. The ids are in `src/elements/comments.ts`. Renaming an article's file starts a new thread.
 
 ## The moving picture
 

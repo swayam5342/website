@@ -1,6 +1,7 @@
 ---
 import { render, type CollectionEntry } from 'astro:content';
 import Aside from '../../components/Aside.astro';
+import Comments from '../../components/Comments.astro';
 import Live from '../../components/Live.astro';
 import Maths from '../../components/Maths.astro';
 import PieceCard from '../../components/PieceCard.astro';
@@ -27,6 +28,7 @@ const related = (await allWriting())
     <Content components={{ Aside, Live, Maths }} />
     <Fragment slot="end">
       {topics.length > 0 && <div class="filed"><b>Filed under</b><div class="chips">{topics.map((t) => <a href={`/writing#${t}`}>{t}</a>)}</div></div>}
+      <Comments />
       <section class="more"><h2>Read next</h2><div>{related.map((r) => <PieceCard piece={r} />)}</div></section>
     </Fragment>
   </Reading>
