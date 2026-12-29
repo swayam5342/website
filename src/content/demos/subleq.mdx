@@ -1,0 +1,66 @@
+---
+title: A computer with one instruction
+opening: Subtract, and jump if the answer isn’t above zero. That is everything this machine can do, and it’s enough for text, pictures and games.
+order: 9
+kind: Machines
+pattern: blocks
+madeWith: [Go, TypeScript, Canvas]
+---
+
+<Subleq />
+
+## The one instruction
+
+SUBLEQ is short for “subtract and branch if less than or equal to zero”. An instruction is three numbers, `a b c`, and it always means the same thing:
+
+```text
+memory[b] = memory[b] - memory[a]
+if memory[b] <= 0, go to c
+otherwise, go to the next instruction
+```
+
+Pick *4 a second* and press Run on Hello, world to watch it. The box beside the editor says what each instruction is about to do.
+
+## Writing a program
+
+```text
+loop:                # a label is a name for an address
+    a b c            # one instruction
+    a b              # c left out: carry on to the next instruction
+    a                # the same as a a, which sets a to zero
+    a b; b c         # a semicolon puts two on one line
+n:  . 10             # a dot stores plain numbers
+s:  . "hi\n" 0       # or text, one word for each letter
+```
+
+`?` is the address of whatever comes next, and addresses can be added up, as in `?+3`. By habit, `Z` is a word that holds zero. Three patterns do most of the work:
+
+| Write | Get |
+|---|---|
+| `Z Z L` | Go to `L` |
+| `a Z; Z b; Z` | `b = b + a` |
+| `b; a Z; Z b; Z` | `b = a` |
+
+A program stops when it jumps to a negative address, as in `Z Z -1`.
+
+## Talking to the devices
+
+A negative address isn’t memory. It’s a port:
+
+| Port | Reading it gives | Writing to it |
+|---|---|---|
+| `-1` | The next letter of the input, or -1 at the end | Prints a letter |
+| `-2` | | Prints a number |
+| `-3` and `-4` | | Set the drawing position, across and down |
+| `-5` | | Draws a pixel in colour 0 to 15, then moves right |
+| `-6` | Ends the picture and waits for the next | Fills the screen with a colour |
+| `-7` and `-8` | -1, 0 or 1 for the arrow keys, across and down | |
+| `-9` | 1 while Space is held | |
+
+The screen appears when a program uses ports `-3` to `-9`.
+
+## How it was made
+
+The original is written in Go, with a command line version, a debugger and a desktop window. This page runs a TypeScript copy of its assembler and processor. A test runs all seven example programs on the copy and checks the results against the Go version, down to every pixel. The one difference is the size of a word: 32 bits here, 64 in Go.
+
+[SUBLEQ: Building a Computer From One Instruction](/writing/subleq-computer) explains how a program with nothing but subtraction can print, draw and call functions.

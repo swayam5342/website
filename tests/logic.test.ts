@@ -8,9 +8,11 @@ import { cover } from '../src/press/covers.ts';
 import { inkAt, sequence, THRESHOLDS } from '../src/press/tone.ts';
 import { round, score } from '../src/logic/buffer.ts';
 import { DRILL_Y, Drill } from '../src/logic/drill.ts';
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { assemble } from '../src/demos/cpu/assembler.ts';
 import { SCREEN, SCREEN_BYTES, SIDE, toPixels } from '../src/demos/cpu/screen.ts';
+import { assemble as subleq, Machine, SourceError } from '../src/demos/subleq/machine.ts';
 import { BASE, SCHEMES } from '../src/schemes.ts';
 import { network, routeLeft } from '../src/logic/network.ts';
 import { board, flip } from '../src/logic/parity.ts';
@@ -294,4 +296,41 @@ test('Fragment: packets split in two, waves follow each other, and three hits en
   assert.equal(f.apart(1, 1, 159, 99), Math.hypot(2, 2));
   for (let i = 0; i < 60 * 900 && !f.over; i++) { f.step(1 / 60, 0, false, false); assert.ok(f.x >= 0 && f.x < f.wide && f.y >= 0 && f.y < 100); }
   assert.deepEqual([f.over, f.lives], [true, 0]);
+});
+
+/** Words, steps and pictures below came out of the Go version, so the two machines agree. */
+test('subleq: every example matches the Go version', () => {
+  const sha = (data: string | Uint8Array) => createHash('sha256').update(data).digest('hex').slice(0, 16);
+  const load = (name: string, input = '') => {
+    const { words } = subleq(readFileSync(new URL(`../src/demos/subleq/examples/${name}.sqa`, import.meta.url), 'utf8'));
+    return { m: new Machine(words, input), sum: sha(words.map((w) => `${w} `).join('')) };
+  };
+  for (const [name, input, sum, output, steps] of [
+    ['hello', '', 'bde31f8b9e356778', 'Hello, world!\n', 178],
+    ['echo', 'hi\n', '8dc7b7d5360de506', 'hi\n', 15],
+    ['countdown', '', 'f50ac69292277d22', '10\n9\n8\n7\n6\n5\n4\n3\n2\n1\nliftoff\n', 145],
+  ] as const) {
+    const { m, sum: got } = load(name, input);
+    m.run(1000);
+    assert.deepEqual([got, m.output, m.steps, m.halted, m.fault], [sum, output, steps, true, ''], name);
+  }
+  for (const [name, frames, held, sum, steps, picture] of [
+    ['paddle', 1000, 0, '07833023b0f35df2', 165_559, '015ec36b9953628f'],
+    ['dodge', 1500, 0, '1e9c951237acc36c', 400_971, '53beefedd8c0b990'],
+    ['rainbow', 10, 0, 'c2aefa9603ce6b6f', 928_773, '5996e4c9af623001'],
+    ['paint', 40, 1, '5b1da80cd69c8226', 2_480, '7aa8798426fa0735'],
+  ] as const) {
+    const { m, sum: got } = load(name);
+    m.held = { x: held, y: held, fire: held };
+    for (let i = 0; i < frames; i++) m.run(200_000, true);
+    assert.deepEqual([got, m.steps, sha(m.screen), m.fault], [sum, steps, picture, ''], name);
+  }
+});
+
+test('subleq: mistakes and faults are reported, not run', () => {
+  for (const [source, line] of [['a b c', 1], ['\n1 2 3 4', 2], ['x: . 0\nx: . 0', 2], ['. "open', 1], ['. 1+', 1], ['. 3000000000', 1]] as const)
+    assert.throws(() => subleq(source), (e) => e instanceof SourceError && e.line === line, source);
+  const far = new Machine(subleq('99999 0').words);
+  far.run(5);
+  assert.deepEqual([far.fault, far.pc, far.steps], ['there is no address 99999', 0, 0]);
 });

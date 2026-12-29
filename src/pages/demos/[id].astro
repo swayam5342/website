@@ -10,6 +10,7 @@ import Maths from '../../components/Maths.astro';
 import Machine from '../../components/Machine.astro';
 import Reading from '../../components/Reading.astro';
 import Regex from '../../components/Regex.astro';
+import Subleq from '../../components/Subleq.astro';
 import Turns from '../../components/Turns.astro';
 import Walk from '../../components/Walk.astro';
 import Page from '../../layouts/Page.astro';
@@ -21,7 +22,7 @@ interface Props { demo: CollectionEntry<'demos'> }
 const { demo } = Astro.props;
 const { title, opening, madeWith, code } = demo.data;
 const { Content } = await render(demo);
-const parts = { Aside, CoverPress, Dots, Grain, Keys, Live, Machine, Maths, Regex, Turns, Walk };
+const parts = { Aside, CoverPress, Dots, Grain, Keys, Live, Machine, Maths, Regex, Subleq, Turns, Walk };
 ---
 <Page title={title} description={opening} picture={`/covers/${demo.id}-link.png`}>
   <Reading title={title} opening={opening} headings={[]} back={{ href: '/demos', name: 'Demos' }} facts={[madeWith.join(', ')]}>

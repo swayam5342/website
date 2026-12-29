@@ -20,6 +20,7 @@ const CARDS = {
   'port-knock': ['arcade', '.screen', `start(); await wait(900);`, 1300],
   parity: ['arcade', '.screen', `start(); await wait(300);`, 1300],
   cpu: ['demos', '.desk', `await until('#pg-run:not(:disabled)'); pick('#pg-example', 'triangle'); document.querySelector('#pg-speed').value = '0'; document.querySelector('#pg-run').click(); await wait(1500);`, 1100],
+  subleq: ['demos', '#sq-stage canvas', `await until('#sq-memory span'); pick('#sq-program', 'rainbow'); document.querySelector('#sq-screen').style.maxWidth = 'none'; document.querySelector('#sq-run').click(); await wait(900); document.querySelector('#sq-run').click(); document.activeElement.blur(); await wait(200);`, 760, 0.5],
   regex: ['demos', '#tn-graph-wrap', `await until('#tn-graph *'); await wait(500); document.querySelector('#tn-b-play').click(); await wait(2200);`],
   grain: ['demos', '#gr-stage', `await until('#gr-tools button'); document.querySelector('#gr-hint')?.remove();
     Element.prototype.setPointerCapture = () => {};
