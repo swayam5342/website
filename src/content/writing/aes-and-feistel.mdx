@@ -236,8 +236,8 @@ A block cipher only knows how to scramble one block. To protect a stream of traf
 
 **ECB** encrypts each block separately, and it leaks. Equal blocks of text give equal blocks of output, so patterns show through.
 
-**GCM** is the one you're most likely using right now. It encrypts a counter with AES and adds the result to the text with XOR. It also attaches a tag, which shows if anything was altered on the way. TLS 1.3, the protocol behind HTTPS, requires AES-128 in GCM mode in nearly every implementation. WPA2 Wi-Fi, IPsec and SSH commonly use AES too.
+**GCM** is the one you're most likely using right now. It encrypts a counter with AES and adds the result to the text with XOR. It also attaches a tag, which shows if anything was altered on the way. Nearly every implementation of TLS 1.3, the protocol behind HTTPS, has to support AES-128 in GCM mode. WPA2 Wi-Fi, IPsec and SSH commonly use AES too.
 
 In GCM, the counter must never repeat under the same key. If it does, two outputs can be combined to cancel the encryption and leave the two texts laid over each other. [This demo](/demos/keys) shows that happening with pictures.
 
-Attacks on real systems mostly go around AES: a repeated counter, a leaked key, a missing tag check. The best published attack on the full cipher is only about four times faster than trying every key, and with 128 bits that changes nothing. So in your own code, don't write any of this yourself. Use a well-known library and pick AES-GCM.
+Attacks on real systems mostly go around AES: a repeated counter, a leaked key, a missing tag check. The best published attack on the full cipher is only a few times faster than trying every key, and with 128 bits that changes nothing. So in your own code, don't write any of this yourself. Use a well-known library and pick AES-GCM.
