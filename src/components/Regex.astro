@@ -16,7 +16,7 @@
     <label>Speed <output id="tn-speed-out">1×</output><input type="range" id="tn-speed" min="0.25" max="3" step="0.25" value="1" /></label>
     <div class="verdict idle" id="tn-verdict" role="status"><i></i><span>Ready</span></div>
   </div>
-  <div class="read"><p id="tn-narration" aria-live="polite"></p><div><p>States that were lit after each character</p><div id="tn-log"></div></div></div>
+  <div class="notes"><p id="tn-narration" aria-live="polite"></p><div><p>States that were lit after each character</p><div id="tn-log"></div></div></div>
   <p class="soft" id="tn-engine">Loading the engine…</p>
 </regex-demo>
 <script>
@@ -79,7 +79,7 @@
   .verdict i { width: 16px; height: 16px; border: 2px solid var(--ink); }
   .verdict.match i { background: var(--i1); } .verdict.nomatch i { background: var(--i3); }
   .verdict.idle { font-weight: 400; font-size: 17px; color: var(--soft); }
-  regex-demo .read { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 32px; }
+  regex-demo .notes { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 32px; }
   #tn-narration { min-height: 7em; }
   #tn-narration code { font-family: var(--code); font-weight: 600; }
   #tn-log { position: relative; max-height: 260px; margin-top: 8px; overflow: auto; }
@@ -94,5 +94,5 @@
   .figs figure { margin: 0; border: 1px solid var(--line); padding: 14px 18px 18px; }
   .figs .graph { min-height: 110px; align-items: center; }
   .figs figcaption { font: 16px/1.45 var(--plain); }
-  @media (max-width: 760px) { regex-demo .fields, regex-demo .read { grid-template-columns: minmax(0, 1fr); } .verdict { margin-left: 0; } }
+  @media (max-width: 760px) { regex-demo .fields, regex-demo .notes { grid-template-columns: minmax(0, 1fr); } .verdict { margin-left: 0; } }
 </style>
