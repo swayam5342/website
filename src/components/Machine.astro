@@ -55,8 +55,8 @@ import { EXAMPLES } from '../demos/cpu/examples.ts';
   #pg-status[data-kind='err'] { font-weight: 600; text-decoration: underline; text-decoration-color: var(--i2); text-decoration-thickness: 3px; }
   cpu-demo .desk { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); border: 1px solid var(--ink); }
   cpu-demo .left { display: flex; flex-direction: column; border-right: 1px solid var(--ink); }
-  cpu-demo .editor { display: flex; flex: 1 0 460px; }
-  #pg-gutter { flex: none; width: 52px; padding: 12px 0; overflow: hidden; background: var(--wash); color: var(--soft); font: 16px/24px var(--code); text-align: right; }
+  cpu-demo .editor { display: flex; flex: 1 0 460px; height: 460px; }
+  #pg-gutter { flex: none; width: 52px; padding: 12px 0 40px; overflow: hidden; background: var(--wash); color: var(--soft); font: 16px/24px var(--code); text-align: right; }
   #pg-gutter div { padding-right: 12px; }
   #pg-gutter .pc { background: var(--i1); color: var(--on-i1); font-weight: 600; }
   #pg-gutter .err { background: var(--i2); color: #17061f; font-weight: 600; }
