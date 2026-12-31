@@ -18,6 +18,7 @@ export async function GET({ site }: APIContext) {
     ['Demos', (await allDemos()).map((d) => link(d.data.title, `/demos/${d.id}`, d.data.opening))],
     ['Source', PROJECTS.flatMap((p) => (p.code ? [link(p.name, p.code, `Source code, ${p.madeWith.join(', ')}`)] : []))],
     ['Optional', [
+      link('Happy New Year 2027', '/2027', 'A new year card with fireworks'),
       ...GAMES.map((g) => link(g.title, `/arcade/${g.id}`, `Browser game. ${g.what}`)),
       link('RSS feed', '/feed.xml', 'New articles'),
       link('Blog', SITE.blog, 'A separate blog: articles and tools about how computers work'),

@@ -1,0 +1,109 @@
+---
+import Page from "../layouts/Page.astro";
+---
+
+<Page
+  title="Happy New Year 2027"
+  description="A new year card from Swayam, with fireworks printed in dots."
+>
+  <div class="card">
+    <fire-works aria-hidden="true">
+      <canvas></canvas>
+    </fire-works>
+    <div class="wrap page">
+      <h1>
+        Happy new year<span class="act">.</span>
+      </h1>
+      <div class="note">
+        <div class="when">
+          <p class="mono soft">1 January 2027</p>
+          <button type="button" class="btn" data-sound>
+            Play music and sound
+          </button>
+        </div>
+        <p>
+          I hope 2027 is kind to you, and that you get to make something you’re
+          proud of.
+        </p>
+        <p>
+          If last year was hard, you still got here, and that counts. Go at your
+          own pace. You don’t need to have it all worked out today, and it’s
+          fine to ask for help along the way.
+        </p>
+        <p class="by"><b>Swayam</b><a href="/">See the rest of the site</a></p>
+      </div>
+    </div>
+  </div>
+</Page>
+<script>
+  import "../elements/fireworks";
+</script>
+<style>
+  /* The card is the whole screen, without the site's header and footer. The fireworks take whatever height the words leave. */
+  :global(body:has(.card) > :is(header, footer)) {
+    display: none;
+  }
+  .card {
+    display: grid;
+    grid-template-rows: minmax(200px, 1fr) auto;
+    min-height: 100svh;
+  }
+  fire-works {
+    display: block;
+    position: relative;
+  }
+  canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .page {
+    display: grid;
+    grid-template-columns: auto minmax(0, 62ch);
+    align-items: end;
+    justify-content: space-between;
+    gap: 20px 60px;
+    width: 100%;
+    padding-block: 28px 32px;
+  }
+  h1 {
+    font-weight: 700;
+    font-size: clamp(48px, 7vw, 118px);
+    letter-spacing: -0.06em;
+    line-height: 1;
+  }
+  .note {
+    font-size: 18px;
+  }
+  .when {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+    margin-bottom: 12px;
+  }
+  .note > p + p {
+    margin-top: 10px;
+  }
+  .by {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 16px;
+  }
+  .btn {
+    font-size: 17px;
+  }
+  @media (max-width: 1080px) {
+    .page {
+      grid-template-columns: minmax(0, 1fr);
+      padding-block: 20px 24px;
+    }
+    .note {
+      font-size: 17px;
+      line-height: 1.4;
+    }
+  }
+</style>

@@ -4,7 +4,7 @@ import { allDemos, allWriting } from '../pieces';
 
 export async function GET({ site }: APIContext) {
   const paths = [
-    '/', '/about', '/writing', '/projects', '/resume', '/demos', '/arcade',
+    '/', '/about', '/writing', '/projects', '/resume', '/demos', '/arcade', '/2027',
     ...(await allWriting()).map((w) => `/writing/${w.id}`),
     ...(await allDemos()).map((d) => `/demos/${d.id}`),
     ...GAMES.map((g) => `/arcade/${g.id}`),
