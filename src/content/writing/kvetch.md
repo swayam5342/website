@@ -8,7 +8,7 @@ topics: ["go", "ai", "webassembly", "systems"]
 
 Give a language model the words "Once upon a time" and it does one thing: it gives every piece of text it knows a score for how well it would fit next. One piece is picked and added to the end. Then it does the same again. A whole story is that step, repeated.
 
-kvetch is an engine that runs this loop. It's written in Go with only the standard library, it reads models from GGUF files, the format llama.cpp uses, and it compiles to WebAssembly, so it also runs in a browser. This article follows one step of the loop from start to finish, then covers how the engine is tested and what made it faster.
+[kvetch](https://github.com/swayam5342/kvetch) is an engine that runs this loop. It's written in Go with only the standard library, it reads models from GGUF files, the format llama.cpp uses, and it compiles to WebAssembly, so it also runs in a browser. This article follows one step of the loop from start to finish, then covers how the engine is tested and what made it faster.
 
 ## Try it
 
