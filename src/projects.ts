@@ -130,4 +130,5 @@ export const ALSO: { name: string; repo: string; what: string }[] = [
   { name: 'boid', repo: 'boid', what: 'A flocking simulation in Go.' },
   { name: 'ls', repo: 'ls', what: 'GNU ls for every platform, using only Go’s standard library.' },
   { name: 'hardware', repo: 'hardware', what: 'Four circuit boards, from KiCad to firmware.' },
+  { name: 'kvetch', repo: 'kvetch', what: 'Runs small Llama-style language models on the command line or in the browser, using only Go’s standard library.' },
 ];
